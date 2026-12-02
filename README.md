@@ -4,7 +4,7 @@ Add anything, see what to do now, get it done.
 
 Orb runs in the browser and installs like an app on Android, iPhone, Windows and Mac. Everything you add is stored on your own device, not in this repository.
 
-**Open it:** https://YOUR-USERNAME.github.io/orbit/
+**Open it:** https://aaslm.github.io/orbit/
 
 ## Install
 
