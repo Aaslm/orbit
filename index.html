@@ -346,6 +346,12 @@
   .go, .bigbtn.dark, .acts .go { color:#12352A !important; }
   input[type=date], input[type=time] { color-scheme:dark; }
   ::placeholder { color:rgba(228,242,232,.42); }
+  .rocketbtn { gap:6px !important; }
+  .rocketbtn .fl, .rocketbtn .fl2 { transform-origin:20px 29px; animation:flick .18s infinite alternate ease-in-out; }
+  .rocketbtn:hover svg, .rocketbtn:active svg { transform:translateY(-2px); transition:transform .15s; }
+  @keyframes flick { from { transform:scaleY(.75); } to { transform:scaleY(1.15); } }
+  .mv.lifting .mv-in > *:not(.mv-sp) { opacity:.25; pointer-events:none; transition:opacity .25s; }
+  @media (prefers-reduced-motion: reduce) { .rocketbtn .fl, .rocketbtn .fl2 { animation:none; } }
 </style>
 </head>
 <body>
@@ -701,7 +707,7 @@
   // finished things launch out of the system
   let flyers = [], puffs = [];
   function launch(m) { flyers.push({ x:m.x, y:m.y, vx:(m.x - CX) * .25, vy:0, u:Math.max(7, m.size * .8), t:0 }); }
-  function rocket(f) {
+  function rocket(f, g) {
     const u = f.u, ang = f.t < .45 ? 0 : Math.atan2(f.vy, f.vx) + Math.PI / 2, shake = f.t < .45 ? (Math.random() - .5) * 2.4 : 0;
     g.save(); g.translate(f.x + shake, f.y); g.rotate(ang);
     const L = u * (f.t < .45 ? .8 + f.t * 4 : 2.6 + Math.random() * 1.1);   // flame
@@ -719,10 +725,10 @@
     g.fillStyle = BLUE; g.beginPath(); g.arc(0, -.55 * u, u * .42, 0, Math.PI * 2); g.fill(); g.stroke();
     g.restore();
   }
-  function drawFlyers(dt) {
+  function runFly(flyers, puffs, g, dt, lift = 520) {
     flyers.forEach(f => {
       f.t += dt;
-      if (f.t > .45) { f.vy -= 520 * dt; f.vx *= .985; f.x += f.vx * dt; f.y += f.vy * dt; }
+      if (f.t > .45) { f.vy -= lift * dt; f.vx *= .985; f.x += f.vx * dt; f.y += f.vy * dt; }
       const a = f.t < .45 ? 0 : Math.atan2(f.vy, f.vx) + Math.PI / 2, nx = f.x - Math.sin(a) * f.u * 1.6, ny = f.y + Math.cos(a) * f.u * 1.6;
       for (let i = 0; i < (f.t < .45 ? 2 : 4); i++) puffs.push({ x:nx + (Math.random() - .5) * f.u, y:ny, vx:(Math.random() - .5) * 60 - f.vx * .1, vy:40 + Math.random() * 60, r:f.u * (.35 + Math.random() * .4), t:0, hot:Math.random() < .35 });
     });
@@ -730,8 +736,9 @@
     puffs.forEach(q => { q.t += dt / (q.hot ? .45 : 1.1); q.x += q.vx * dt; q.y += q.vy * dt; q.vy *= .96; q.r *= 1.012;
       g.fillStyle = q.hot ? `rgba(255,${120 + (1 - q.t) * 100 | 0},40,${(1 - q.t) * .85})` : `rgba(228,242,232,${(1 - q.t) * .12})`;
       g.beginPath(); g.arc(q.x, q.y, Math.max(.1, q.r * (q.hot ? (1 - q.t) : 1 + q.t * 1.6)), 0, Math.PI * 2); g.fill(); });
-    flyers.forEach(rocket);
+    flyers.forEach(f => rocket(f, g)); return [flyers, puffs];
   }
+  function drawFlyers(dt) { [flyers, puffs] = runFly(flyers, puffs, g, dt); }
   const easeOut = t => 1 - Math.pow(1 - t, 3);
 
   let sky = null;
@@ -769,7 +776,7 @@
 
     moons.forEach(m => {
       const k = Math.min(1, Math.max(0, (now - m.born) / 900)), e = reduce ? 1 : easeOut(k), a = m.a0 + phase * m.w;
-      m.x = CX + Math.cos(a) * m.r * KX * e; m.y = CY + Math.sin(a) * m.r * KY * e;
+      m.x = CX + Math.cos(a) * m.r * KX * e; m.y = CY + Math.sin(a) * m.r * KY * e; m.ang = a;
       if (m.late && !reduce) { m.x += Math.sin(t * 38 + m.j) * 1.3; m.y += Math.cos(t * 31 + m.j) * 1.3; }
       if (drag && drag.moved && drag.m === m) { m.x = drag.x; m.y = drag.y; }
       m.s += ((hover === m ? 1.3 : 1) - m.s) * .2; m.vis = k;
@@ -825,10 +832,67 @@
     g.restore();
   }
 
+  // life moons: a plane, a train, a clock tower for stays, a flexed arm for fitness, a heart for people you love
+  const ICON_RE = [
+    ["heart", /\b(mom|mum|mama|mami|ammi|mother|dad|papa|abbu|father|parents?|eltern|brother|bro|bhai|sister|sis|family|familie|birthday|bday|geburtstag|anniversary|girlfriend|boyfriend|wife|husband|partner|love|grandma|grandpa|nana|nani|dadi|wedding|hochzeit|friends?)\b/],
+    ["plane", /\b(flight|flug|fliegen|plane|airport|flughafen|boarding|gate|lufthansa|ryanair|easyjet|eurowings|condor|emirates|qatar|turkish|etihad|fly|layover)\b/],
+    ["train", /\b(train|zug|db|bahn|ice|s-bahn|u-bahn|regio|flixtrain|railjet|bahncard|bus|flixbus)\b/],
+    ["tower", /\b(hotel|airbnb|booking|hostel|check-?in|checkout|unterkunft|stay|apartment rental|motel)\b/],
+    ["arm", /\b(gym|fitness|workout|training|sport|run|running|laufen|joggen|yoga|swim|schwimmen|football|fu(ss|ß)ball|boxing|climb|bouldern|cycling|marathon|lift|push ?day|pull ?day|leg ?day|muscle)\b/]];
+  function lifeIcon(x) { if (x.area !== "life") return null; const t = `${x.title} ${x.sub} ${x.note}`.toLowerCase(); const f = ICON_RE.find(([, re]) => re.test(t)); return f ? f[0] : null; }
+  function drawIcon(m, kind, s, edge) {
+    const { x, y } = m, u = s * .78, a = m.ang || 0;
+    g.save(); g.translate(x, y); g.lineJoin = g.lineCap = "round";
+    const lit = (c1, c2) => { const lg = g.createLinearGradient(-u, -u * 1.5, u, u * 1.5); lg.addColorStop(0, c1); lg.addColorStop(1, c2); return lg; };
+    g.shadowColor = kind === "heart" ? "rgba(255,90,90,.55)" : m.late ? "rgba(255,122,107,.6)" : m.act ? "rgba(142,155,255,.6)" : "rgba(185,217,194,.45)"; g.shadowBlur = s * .9;
+    g.fillStyle = m.late ? lit("#FFB3A9", "#E2483A") : m.act ? lit("#C9CFFF", "#5B6BE8") : lit("#FFFFFF", "#C8DDCF");
+    g.strokeStyle = edge; g.lineWidth = 1.3;
+    const P = pts => { g.beginPath(); pts.forEach(([px, py], i) => i ? g.lineTo(px * u, py * u) : g.moveTo(px * u, py * u)); g.closePath(); };
+    if (kind === "plane") {
+      g.rotate(a + Math.PI);
+      P([[0,-1.75],[.3,-1.25],[.3,-.35],[1.7,.35],[1.7,.62],[.3,.28],[.25,1.05],[.75,1.42],[.75,1.62],[0,1.42],[-.75,1.62],[-.75,1.42],[-.25,1.05],[-.3,.28],[-1.7,.62],[-1.7,.35],[-.3,-.35],[-.3,-1.25]]);
+      g.fill(); g.shadowBlur = 0; g.stroke();
+    } else if (kind === "train") {
+      let r = a + Math.PI / 2; if (Math.cos(r) < 0) { g.rotate(r + Math.PI); g.scale(-1, 1); } else g.rotate(r);
+      g.beginPath(); g.moveTo(-1.7 * u, -.75 * u); g.lineTo(.85 * u, -.75 * u); g.quadraticCurveTo(1.8 * u, -.65 * u, 1.8 * u, .25 * u); g.lineTo(1.8 * u, .55 * u); g.lineTo(-1.7 * u, .55 * u); g.closePath();
+      g.fill(); g.shadowBlur = 0; g.stroke();
+      g.fillStyle = PINE; [-1.35, -.8, -.25].forEach(wx => { g.fillRect(wx * u, -.5 * u, .4 * u, .38 * u); });
+      g.beginPath(); g.moveTo(.45 * u, -.5 * u); g.lineTo(1.05 * u, -.5 * u); g.lineTo(1.4 * u, -.1 * u); g.lineTo(.45 * u, -.1 * u); g.closePath(); g.fill();
+      g.fillStyle = m.late ? "#FFFFFF" : BLUE; g.fillRect(-1.7 * u, .12 * u, 3.5 * u, .14 * u);
+      g.fillStyle = PINE; [-1.15, -.35, .9].forEach(wx => { g.beginPath(); g.arc(wx * u, .72 * u, .24 * u, 0, 7); g.fill(); });
+    } else if (kind === "tower") {
+      g.beginPath();
+      g.moveTo(-1.25 * u, 1.45 * u); g.lineTo(-1.25 * u, .25 * u); g.lineTo(-.95 * u, .25 * u); g.lineTo(-.95 * u, -.3 * u); g.lineTo(-.62 * u, -.3 * u);
+      g.lineTo(-.62 * u, -1.25 * u); g.lineTo(-.36 * u, -1.25 * u); g.lineTo(-.22 * u, -1.85 * u); g.lineTo(.22 * u, -1.85 * u); g.lineTo(.36 * u, -1.25 * u); g.lineTo(.62 * u, -1.25 * u);
+      g.lineTo(.62 * u, -.3 * u); g.lineTo(.95 * u, -.3 * u); g.lineTo(.95 * u, .25 * u); g.lineTo(1.25 * u, .25 * u); g.lineTo(1.25 * u, 1.45 * u); g.closePath();
+      g.fill(); g.shadowBlur = 0; g.stroke();
+      g.strokeStyle = edge; g.beginPath(); g.moveTo(0, -1.85 * u); g.lineTo(0, -2.55 * u); g.stroke();
+      g.fillStyle = "#E9B949"; g.beginPath(); g.arc(0, -2.68 * u, .16 * u, 0, 7); g.fill();
+      g.fillStyle = "#FFF7DA"; g.strokeStyle = "#E9B949"; g.lineWidth = 1.4; g.beginPath(); g.arc(0, -.72 * u, .42 * u, 0, 7); g.fill(); g.stroke();
+      g.strokeStyle = PINE; g.lineWidth = 1.1; g.beginPath(); g.moveTo(0, -.72 * u); g.lineTo(0, -1.0 * u); g.moveTo(0, -.72 * u); g.lineTo(.2 * u, -.62 * u); g.stroke();
+      g.fillStyle = "rgba(18,53,42,.55)"; [-.85, -.35, .15, .65].forEach(wx => g.fillRect(wx * u, .55 * u, .22 * u, .5 * u));
+    } else if (kind === "arm") {
+      g.beginPath();
+      g.moveTo(-1.65 * u, 1.05 * u); g.quadraticCurveTo(-1.75 * u, .2 * u, -1.0 * u, .02 * u); g.quadraticCurveTo(-.35 * u, -.95 * u, .32 * u, -.38 * u);
+      g.lineTo(.5 * u, -.95 * u); g.lineTo(.32 * u, -1.5 * u); g.quadraticCurveTo(.68 * u, -2.0 * u, 1.2 * u, -1.65 * u); g.quadraticCurveTo(1.55 * u, -1.25 * u, 1.18 * u, -.9 * u);
+      g.lineTo(1.28 * u, .42 * u); g.quadraticCurveTo(1.22 * u, 1.08 * u, .42 * u, 1.08 * u); g.closePath();
+      g.fill(); g.shadowBlur = 0; g.stroke();
+      g.strokeStyle = "rgba(18,53,42,.45)"; g.lineWidth = 1.1; g.beginPath(); g.moveTo(-.85 * u, .45 * u); g.quadraticCurveTo(-.3 * u, .1 * u, .2 * u, .45 * u); g.stroke();
+    } else if (kind === "heart") {
+      const hg = g.createRadialGradient(-u * .5, -u * .6, u * .1, 0, 0, u * 1.8); hg.addColorStop(0, "#FF8F8F"); hg.addColorStop(.6, "#E5323C"); hg.addColorStop(1, "#A8121E");
+      g.fillStyle = hg; const k = 1 + (reduce ? 0 : Math.sin(performance.now() / 260) * .05); g.scale(k, k);
+      g.beginPath(); g.moveTo(0, 1.35 * u); g.bezierCurveTo(-2 * u, 0, -1.35 * u, -1.6 * u, 0, -.62 * u); g.bezierCurveTo(1.35 * u, -1.6 * u, 2 * u, 0, 0, 1.35 * u); g.fill();
+      g.shadowBlur = 0; g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.ellipse(-.72 * u, -.55 * u, .28 * u, .16 * u, -.6, 0, 7); g.fill();
+    }
+    g.restore();
+  }
   function drawMoon(m) {
     if (m.vis <= 0) return;
     const s = m.size * m.s, { x, y } = m, isT = m.it.id === target, life = m.it.area === "life";
     const col = m.late ? RED : m.act ? BLUE : PINE, edge = m.late ? SKYRED : m.act ? SKYBLUE : "rgba(228,242,232,.85)";
+    const ic = m.set && lifeIcon(m.it);
+    if (ic) { if (m.it.id === target) { g.save(); g.strokeStyle = SKYBLUE; g.lineWidth = 1.5; g.setLineDash([3, 3]); g.beginPath(); g.arc(m.x, m.y, s * 1.85, 0, 7); g.stroke(); g.restore(); }
+      g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4); drawIcon(m, ic, s, m.late || m.act ? edge : "rgba(18,53,42,.55)"); g.restore(); return; }
     g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4);
     const shape = r => { g.beginPath();
       if (life) { const k = r * 1.18; g.moveTo(x, y - k); g.lineTo(x + k, y); g.lineTo(x, y + k); g.lineTo(x - k, y); g.closePath(); }
@@ -1182,8 +1246,8 @@
   toastEl.addEventListener("click", e => { const b = e.target.closest("[data-ti]"); if (!b) return; toastEl.classList.remove("on"); toastActs[+b.dataset.ti][1](); });
 
   function setTab(t) { tab = t; try { localStorage.setItem(KEY + "-tab", t); } catch (e) {} laterOpen = false; moons = []; refresh(); }
-  function markDone(x, on = true) {
-    const m = on && moons.find(z => z.it.id === x.id);
+  function markDone(x, on = true, quiet = false) {
+    const m = on && !quiet && moons.find(z => z.it.id === x.id);
     if (on && x.every && x.date) {
       const prev = x.date; let d = advance(x.date, x.every); while (d < TODAY) d = advance(d, x.every);
       x.date = d; x.snooze = ""; save(); laterOpen = false; if (m) launch(m); refresh();
@@ -1258,7 +1322,7 @@
     cancelAnimationFrame(sceneRAF); sceneRAF = requestAnimationFrame(scene);
   }
   function closeMoon(then) {
-    if (!MV) return; const a = document.activeElement; if (a && a.blur) a.blur();
+    if (!MV) return; flushStep(); const a = document.activeElement; if (a && a.blur) a.blur();
     if (F && F.phase === "run") finish(true);
     const end = () => { mvEl.classList.remove("on", "grown", "closing"); MV = null; cancelAnimationFrame(sceneRAF); refresh(); if (then) then(); };
     if (reduce || SC.closing) return end();
@@ -1372,6 +1436,8 @@
     ring(true);
     const aa = -Math.PI / 2 + .62, s = Math.min(R * .085, 14);
     if (full && foc) astro(cx + Math.cos(aa) * R * .985, cy + Math.sin(aa) * R * .985, s, aa + Math.PI / 2, F.runStart ? "work" : "idle", reduce ? 0 : t);
+    if (SC.fly) { SC.flyT = SC.flyT || now; const dt = Math.min(.05, (now - SC.flyT) / 1000); SC.flyT = now; [SC.fly.list, SC.fly.puffs] = runFly(SC.fly.list, SC.fly.puffs, G, dt, 900); }
+    else SC.flyT = 0;
     sceneRAF = requestAnimationFrame(scene);
   }
   const IC = {
@@ -1420,7 +1486,10 @@
         ${foc ? `<div class="mv-lens">${[25, 50].map(m => `<button type="button" data-mv="len" data-m="${m}" class="${F.len === m * 60 ? "sel" : ""}">${m}</button>`).join("")}<button type="button" data-mv="plus">+5</button></div>` : ""}
         <div class="mv-acts">${foc ? `<button type="button" class="go" data-mv="main">${F.up ? "Finish" : F.runStart ? "Pause" : "Resume"}</button><button type="button" class="lift" data-mv="stop">Stop</button>`
           : x.done ? `<button type="button" class="go" data-mv="undone">Not done</button>`
-          : `<button type="button" class="go" data-mv="start">Start</button><button type="button" class="lift" data-mv="done">Done</button>`}</div>
+          : `<button type="button" class="go" data-mv="start">Start</button><button type="button" class="lift rocketbtn" data-mv="done" aria-label="Done: launch">
+              <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path class="fl" d="M16 29c1 4 2.5 7 4 9 1.5-2 3-5 4-9z" fill="#FF8A2A"/><path class="fl2" d="M18 29c.6 2.5 1.3 4 2 5 .7-1 1.4-2.5 2-5z" fill="#FFE7A8"/>
+              <path d="M20 3c5 3.5 7 9 6.6 16.5L25 29H15l-1.6-9.5C13 12 15 6.5 20 3z" fill="#fff" stroke="#12352A" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 3c2.6 1.8 4.2 4 5.2 6.6H14.8C15.8 7 17.4 4.8 20 3z" fill="#D8392B" stroke="#12352A" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="20" cy="15.5" r="2.6" fill="#2B3FD6" stroke="#12352A" stroke-width="1.4"/><path d="M14.6 20l-4.6 7 5.2-1M25.4 20l4.6 7-5.2-1" fill="#12352A" stroke="#12352A" stroke-width="1.4" stroke-linejoin="round"/></svg>Done</button>`}</div>
       </div>`;
     mvIn.scrollTop = sc; layoutScene(); placeCraters(st);
     const ta = mvIn.querySelector(".mv-note"); if (ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
@@ -1445,7 +1514,10 @@
       toast("Deleted", [["Undo", () => { state.__items.push(...fam); save(); refresh(); }]]); return; }
     if (a === "undone") { x.done = false; x.doneAt = ""; save(); return renderMoon(); }
     if (a === "start") return startFocus(x.id);
-    if (a === "done") { const id = x.id; return closeMoon(() => { const y = byId(id); if (y) markDone(y); }); }
+    if (a === "done") { if (SC.fly) return; flushStep(); const id = x.id;
+      SC.fly = { list:[{ x:SC.cx, y:SC.cy - SC.R * .15, vx:0, vy:0, u:Math.max(8, SC.R * .13), t:0 }], puffs:[] }; mvEl.classList.add("lifting");
+      if (navigator.vibrate) navigator.vibrate([20, 40, 60]);
+      setTimeout(() => { SC.fly = null; mvEl.classList.remove("lifting"); closeMoon(() => { const y = byId(id); if (y) markDone(y, true, true); }); }, 1700); return; }
     if (a === "main") { if (F.up) return finish(); if (F.runStart) { pause(); renderMoon(); } else play(); return; }
     if (a === "stop") return finish();
     if (a === "len") { const was = fEl(); F.len = +el.dataset.m * 60; if (F.len <= was) F.len = Math.ceil(was / 60) * 60 + 300; persistLive(); return renderMoon(); }
@@ -1467,11 +1539,16 @@
   mvIn.addEventListener("focusout", e => { const t = e.target, x = MV && byId(MV.id); if (!x) return;
     if (t.dataset.mvf === "note") { save(); setTimeout(() => { if (MV && !mvIn.contains(document.activeElement)) { MV.notes = false; renderMoon(); } }, 150); } });
   mvIn.addEventListener("keydown", e => { if (e.key === "Enter" && (e.target.dataset.mvf === "title" || e.target.dataset.step)) { e.preventDefault(); e.target.blur(); } });
-  mvIn.addEventListener("submit", e => { e.preventDefault(); const x = MV && byId(MV.id), i = e.target.querySelector("input"); if (!x || !i.value.trim()) return;
-    const p = parseText(i.value.trim()), sub = p.title.charAt(0).toUpperCase() + p.title.slice(1);
+  function addStep(v) { const x = MV && byId(MV.id); v = (v || "").trim(); if (!x || !v) return null;
+    const p = parseText(v), sub = p.title.charAt(0).toUpperCase() + p.title.slice(1);
     const z = mk({ title:x.title, sub, area:x.area, kind:"task", date:p.date || "", time:p.time || "", lead:0 }); all().push(z); save();
-    SC.hits[z.id] = performance.now(); i.value = ""; renderMoon(); const n = mvIn.querySelector(".v-add input"); if (n) n.focus();
+    SC.hits[z.id] = performance.now(); return z; }
+  function flushStep() { const i = mvIn.querySelector(".v-add input"); if (i && i.value.trim()) { addStep(i.value); i.value = ""; return true; } return false; }
+  mvIn.addEventListener("submit", e => { e.preventDefault(); const i = e.target.querySelector("input"); if (!addStep(i.value)) return;
+    i.value = ""; renderMoon(); const n = mvIn.querySelector(".v-add input"); if (n) n.focus({ preventScroll:true });
     setTimeout(() => { const r = mvIn.querySelector(".vrow.new"); if (r) r.classList.remove("new"); }, 1200); });
+  mvIn.addEventListener("focusout", e => { if (!e.target.closest || !e.target.closest(".v-add")) return;
+    if (flushStep()) setTimeout(() => { if (MV && !(document.activeElement && document.activeElement.closest && document.activeElement.closest(".v-add"))) renderMoon(); }, 260); });
 
   function row(x) {
     const n = x.date ? days(x.date) : null, cls = x.done ? "" : x.date && x.date < TODAY ? "late" : x.date && days(actBy(x)) <= 0 ? "on" : "";
