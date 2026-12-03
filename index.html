@@ -14,10 +14,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orb">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family:"Archivo"; src:url("archivo.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
   :root {
     --ground:#B9D9C2; --paper:#E4F2E8; --pine:#12352A; --pine2:#4B6E60; --rule:rgba(18,53,42,.16);
     --blue:#2B3FD6; --red:#D8392B; --white:#FFFFFF;
@@ -42,7 +41,7 @@
   .menu-btn { font-weight:600; font-size:16px; padding:8px 0 5px; }
 
   /* bottom panel: what to do, then the add line */
-  .panel { position:fixed; left:0; right:0; bottom:0; z-index:3; max-width:620px; margin:0 auto; background:var(--paper); border-radius:22px 22px 0 0; padding:18px 20px calc(10px + env(safe-area-inset-bottom)); }
+  .panel { position:fixed; left:0; right:0; bottom:0; z-index:3; max-width:620px; margin:0 auto; background:var(--paper); border-radius:12px 12px 0 0; padding:18px 20px calc(10px + env(safe-area-inset-bottom)); }
   .state { margin:0; font-weight:600; font-size:14px; color:var(--pine2); }
   .state.now { color:var(--blue); }
   .state.late { color:var(--red); }
@@ -124,7 +123,7 @@
   /* sheets */
   .ov { position:fixed; inset:0; background:rgba(18,53,42,.35); opacity:0; pointer-events:none; transition:opacity .25s; z-index:10; }
   .ov.on { opacity:1; pointer-events:auto; }
-  .sheet { position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:620px; max-height:90vh; max-height:90dvh; overflow-y:auto; overscroll-behavior:contain; background:var(--paper); border-radius:22px 22px 0 0; padding:10px 20px calc(24px + env(safe-area-inset-bottom)); transform:translateY(100%); transition:transform .32s cubic-bezier(.2,.8,.2,1); }
+  .sheet { position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:620px; max-height:90vh; max-height:90dvh; overflow-y:auto; overscroll-behavior:contain; background:var(--paper); border-radius:12px 12px 0 0; padding:10px 20px calc(24px + env(safe-area-inset-bottom)); transform:translateY(100%); transition:transform .32s cubic-bezier(.2,.8,.2,1); }
   .ov.on .sheet { transform:none; }
   .grab { width:40px; height:4px; border-radius:4px; background:var(--rule); margin:0 auto 14px; }
   .sh-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
@@ -151,6 +150,24 @@
   .lrow .n { flex:1; min-width:0; font-weight:600; font-size:16px; }
   .lrow small { display:block; color:var(--pine2); font-size:14px; font-weight:400; }
   .lrow.done { opacity:.5; }
+  .drow { width:100%; display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--rule); text-align:left; }
+  .drow .dd { width:40px; flex:none; text-align:center; font-size:12px; color:var(--pine2); line-height:1.1; }
+  .drow .dd b { display:block; font-size:22px; color:var(--pine); font-weight:700; }
+  .drow .dd.on b { color:var(--blue); } .drow .dd.late b { color:var(--red); }
+  .drow .n { flex:1; min-width:0; font-weight:600; font-size:16px; }
+  .drow small { display:block; color:var(--pine2); font-size:14px; font-weight:400; }
+  .drow .in { font-size:14px; color:var(--pine2); }
+  .drow.st .n { font-weight:500; font-size:15px; }
+  .steps { margin-top:14px; }
+  .step { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--rule); }
+  .step .tick { width:22px; height:22px; border-radius:50%; border:2px solid var(--pine); flex:none; padding:0; }
+  .step.ok .tick { background:var(--pine); box-shadow:inset 0 0 0 3px var(--paper); }
+  .step.ok .n { text-decoration:line-through; opacity:.5; }
+  .step input.n[type=text] { flex:1; min-width:0; border:0; background:none; padding:2px 0; font:inherit; font-size:15px; font-weight:600; color:var(--pine); border-radius:0; }
+  .step input.n[type=text]:focus { outline:none; box-shadow:0 1px 0 var(--pine); }
+  .step .d { font-size:14px; color:var(--pine2); }
+  .step-add input[type=text] { width:100%; border:0; border-bottom:1px solid var(--rule); background:none; padding:10px 0 10px 34px; font:inherit; font-size:15px; color:var(--pine); border-radius:0; }
+  .step-add input[type=text]:focus { outline:none; border-bottom-color:var(--pine); }
   .day { padding:12px 0; border-bottom:1px solid var(--rule); }
   .day h3 { margin:0 0 4px; font-size:16px; font-weight:800; font-stretch:112%; }
   .day h3 span { font-weight:400; font-stretch:100%; color:var(--pine2); margin-left:6px; }
@@ -217,7 +234,7 @@
   .fdone { width:100%; margin-top:20px; min-height:52px; border-radius:999px; background:var(--paper); color:var(--pine); font-weight:700; font-size:16px; }
 
   @media (min-width:900px) {
-    .panel { left:auto; right:24px; bottom:24px; width:420px; border-radius:22px; padding-bottom:12px; }
+    .panel { left:auto; right:24px; bottom:24px; width:420px; border-radius:12px; padding-bottom:12px; }
   }
   @media (orientation:landscape) and (max-height:560px) {
     .focus { padding:calc(14px + env(safe-area-inset-top)) 24px 14px; }
@@ -225,11 +242,41 @@
     .fin > .dial { grid-column:1; grid-row:1 / span 6; width:min(70vh, 240px); margin:0; }
     .fin > *:not(.dial) { grid-column:2; }
     .fin .lens { justify-content:flex-start; margin-bottom:8px; }
-    .panel { left:auto; right:12px; bottom:12px; width:min(380px, 46vw); border-radius:22px; padding:14px 16px 12px; }
+    .panel { left:auto; right:12px; bottom:12px; width:min(380px, 46vw); border-radius:12px; padding:14px 16px 12px; }
     .fbtns { margin-top:12px; }
     .i-q { margin-top:4vh; }
   }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+
+  /* ---- quieter look: condensed type, plain-word actions, square-ish shapes, blue only means "now" ---- */
+  :focus-visible { outline-color:var(--pine); }
+  .do { font-stretch:70%; font-weight:800; font-size:clamp(30px, 8.6vw, 36px); line-height:.98; letter-spacing:0; }
+  .i-q { font-stretch:70%; font-weight:800; font-size:clamp(38px, 11vw, 48px); line-height:.95; letter-spacing:0; }
+  h2 { font-stretch:70%; font-weight:800; font-size:32px; letter-spacing:0; line-height:1; }
+  .sheet .do { font-size:clamp(32px, 9vw, 38px); }
+  .acts { display:flex; align-items:center; gap:26px; margin-top:16px; }
+  .acts button { min-height:46px; border:0; border-radius:0; padding:0; font-weight:650; font-size:16px; background:none; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1.5px; }
+  .acts .go { background:var(--pine); color:var(--paper); border-radius:8px; padding:0 30px; text-decoration:none; font-weight:700; }
+  .acts button:active { transform:none; opacity:.6; }
+  .bigbtn, .fbtns button, .fdone { border-radius:8px; }
+  .bigbtn.dark { background:var(--pine); border-color:var(--pine); color:var(--paper); }
+  .chip, .examples button, .lens button { border-radius:6px; }
+  input[type=text], input[type=date], input[type=time], textarea { border-radius:6px; }
+  .toast, .tip { border-radius:8px; }
+  .sheet { padding-top:20px; }
+  .i-top .close { color:var(--pine); }
+  .i-orb { cursor:pointer; }
+  .say { font-size:15.5px; }
+  .i-find { margin-top:14px; }
+  .f-row { width:100%; display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--rule); text-align:left; }
+  .f-row .n { flex:1; min-width:0; font-weight:600; font-size:15px; } .f-row small { display:block; color:var(--pine2); font-weight:400; font-size:13.5px; }
+  .f-row .d { font-size:14px; color:var(--pine2); } .f-row.done { opacity:.55; }
+  .intro .i-sort { margin:18px 0 0; color:var(--pine); font-weight:650; }
+  .row3 .linkbtn { color:var(--pine2); margin:0; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .links a { color:var(--pine); font-weight:650; font-size:15px; padding:8px 12px; border:1.5px solid var(--pine); border-radius:6px; text-decoration:none; }
+  .sort-in input[type=text] { width:100%; border:0; border-bottom:2px solid var(--pine); background:none; padding:12px 0; font:inherit; font-size:17px; color:var(--pine); border-radius:0; margin-top:14px; }
+  .sort-in input[type=text]:focus { outline:none; }
 </style>
 </head>
 <body>
@@ -241,7 +288,7 @@
     <button type="button" data-act="tab" data-t="uni">Uni</button>
     <button type="button" data-act="tab" data-t="life">Life</button>
   </nav>
-  <div class="top-r"><button class="menu-btn icon" type="button" data-act="intro" aria-label="Add">+</button><button class="menu-btn icon" type="button" data-act="menu" aria-label="Menu">⋯</button></div>
+  <div class="top-r"><button class="menu-btn icon" type="button" data-act="dates" aria-label="Dates"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h16M3 11h16M3 17h10"/></svg></button><button class="menu-btn icon" type="button" data-act="intro" aria-label="Add">+</button><button class="menu-btn icon" type="button" data-act="menu" aria-label="Menu">⋯</button></div>
 </header>
 
 <section class="panel" id="bottom">
@@ -250,16 +297,17 @@
 
 <section class="intro" id="intro" aria-label="What's coming up">
   <div class="intro-in">
-    <div class="i-top"><div class="i-orb" id="i-orb" aria-hidden="true"></div></div>
+    <div class="i-top"><button type="button" class="i-orb" id="i-orb" data-act="intro-go" aria-label="Go to orbit"></button><button type="button" class="close" data-act="intro-go" aria-label="Close">×</button></div>
     <h1 class="i-q">What's coming up?</h1>
     <form class="i-add" id="add" autocomplete="off">
       <input id="add-in" type="text" placeholder="" enterkeyhint="enter" aria-label="What's coming up?">
       <button type="submit" aria-label="Add">+</button>
     </form>
     <p class="preview" id="preview" hidden></p>
+    <div class="i-find" id="i-find"></div>
+    <button type="button" class="linkbtn i-sort" id="i-sort" data-act="sort" hidden></button>
     <div class="examples" id="examples"></div>
     <div class="i-list" id="i-list"></div>
-    <div class="i-foot"><button type="button" class="bigbtn dark" data-act="intro-go" id="i-go">Done</button></div>
   </div>
 </section>
 
@@ -287,7 +335,7 @@
     money:{ e:"💶", label:"Payment", area:"life", lead:3 }
   };
   const AREA_KINDS = { uni:["exam", "paper", "presentation", "task"], life:["travel", "docs", "appt", "call", "mail", "money", "task"] };
-  const LEADS = [[0, "On the day"], [1, "1 day"], [3, "3 days"], [7, "1 week"], [14, "2 weeks"], [21, "3 weeks"], [56, "2 months"]];
+  const LEADS = [[1, "1 day"], [7, "1 week"], [14, "2 weeks"], [28, "1 month"]];
   const INK = "#0F3D2E", HOT = "#FF6B4A";
 
   /* starting content for a fresh install */
@@ -328,7 +376,26 @@
   }
   function mk(b) { const k = KINDS[b.kind] ? b.kind : "task";
     return { id:b.id || uid(), title:b.title || "Untitled", sub:b.sub || "", area:b.area || KINDS[k].area || "life", kind:k, date:b.date || "", time:b.time || "",
-      lead:b.lead != null ? +b.lead : KINDS[k].lead, note:b.note || "", tip:b.tip || "", done:!!b.done, doneAt:b.doneAt || "", snooze:b.snooze || "", todo:Array.isArray(b.todo) ? b.todo : [], u:+b.u || 0 }; }
+      lead:b.lead != null ? +b.lead : KINDS[k].lead, note:b.note || "", tip:b.tip || "", done:!!b.done, doneAt:b.doneAt || "", snooze:b.snooze || "", todo:Array.isArray(b.todo) ? b.todo : [], every:b.every || "", loose:!!b.loose, u:+b.u || 0 }; }
+  const isLoose = x => x.loose && !x.date && !x.done;
+  const URL_RE = /https?:\/\/[^\s<>"]+/gi;
+  const EVERY = [["week", /\b(weekly|every week|each week|wöchentlich|jede woche)\b/i], ["month", /\b(monthly|every month|each month|monatlich|jeden monat)\b/i],
+    ["semester", /\b(every semester|each semester|per semester|jedes semester)\b/i], ["year", /\b(yearly|annually|every year|each year|jährlich|jedes jahr)\b/i]];
+  function advance(d, every) { const x = parseD(d);
+    if (every === "week") x.setDate(x.getDate() + 7);
+    else { const day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + ({ month:1, semester:6, year:12 }[every] || 1)); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); }
+    return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
+  function parseFull(raw) {   // parseText + repeats + links
+    raw = String(raw || ""); const urls = raw.match(URL_RE) || []; let t = raw.replace(URL_RE, " "), every = "", dom = null;
+    EVERY.forEach(([k, re]) => { if (!every && re.test(t)) { every = k; t = t.replace(re, " "); } });
+    if (every === "month") { const m = t.match(/\b(?:on the |am )?(\d{1,2})(?:st|nd|rd|th)\b/i); if (m) { dom = +m[1]; t = t.replace(m[0], " "); } }
+    const p = parseText(t.replace(/\s{2,}/g, " ").trim()); p.every = every; p.urls = urls;
+    if (every && !p.date) { let d = TODAY; if (dom) { d = TODAY.slice(0, 8) + String(Math.min(dom, 28)).padStart(2, "0"); if (dom > 28) d = TODAY.slice(0, 8) + String(dom).padStart(2, "0"); if (!parseD(d) || isNaN(parseD(d)) || d < TODAY) d = advance(TODAY.slice(0, 8) + String(Math.min(dom, 28)).padStart(2, "0"), "month"); } else d = advance(TODAY, every); p.date = d; }
+    if (urls.length && !t.replace(/\b(link|note|notiz)\b\s*:?/gi, "").trim()) p.title = "";
+    if (!p.title && urls.length) { try { p.title = new URL(urls[0]).hostname.replace(/^www\./, ""); } catch (e) { p.title = "Link"; } }
+    if (urls.length) p.note = [p.note, ...urls].filter(Boolean).join("\n");
+    return p;
+  }
   function migrate(s) {
     if (!s || typeof s !== "object" || Array.isArray(s)) s = {};
     if (!Array.isArray(s.__sessions)) s.__sessions = [];
@@ -468,7 +535,7 @@
     if (out.kind === "task" && out.area === "uni") out.lead = 0;
     if (/\b(book|buchen|reserve|reservieren)\b/.test(low)) out.lead = 14;
     // tidy the title
-    title = title.replace(/\s+(on|at|by|until|due|bis|am|um|fällig|deadline|the)\s*$/i, "").replace(/\s*[-–—:,·]+\s*$/, "")
+    title = title.replace(/\s+(on|at|by|until|due|bis|am|um|fällig|the)\s*$/i, "").replace(/\s*[-–—:,·]+\s*$/, "")
       .replace(/^\s*(on|at|by|due)\s+/i, "").replace(/\s{2,}/g, " ").trim();
     if (!title) title = k.label;
     out.title = title.charAt(0).toUpperCase() + title.slice(1);
@@ -514,7 +581,7 @@
   function buildMoons() {
     const prev = Object.fromEntries(moons.map(m => [m.it.id, m]));
     const scale = W < 600 ? 1.15 : Math.max(1, Math.min(1.3, RMAX / 220));
-    moons = all().filter(x => !x.done && inTab(x)).map((x, i) => {
+    moons = all().filter(x => !x.done && inTab(x) && !isLoose(x)).map((x, i) => {
       const n = x.date ? days(x.date) : null, a = x.date ? days(actBy(x)) : null;
       const r = n == null ? RMAX + 4 : n < 0 ? P + 16 + Math.max(0, 10 + n * 2) : radiusFor(n);
       const base = { exam:12, paper:11.5, presentation:11 }[x.kind] || 10;
@@ -831,6 +898,7 @@
     const d = days(x.date), a = days(actBy(x));
     const when = d < 0 ? `${-d} day${d === -1 ? "" : "s"} late` : d === 0 ? "Today" : d === 1 ? "Tomorrow" : d < 7 ? WKL[parseD(x.date).getDay()] : fmt(x.date);
     const out = [x.sub, when + (x.time && d >= 0 && d < 7 ? " " + x.time : "")];
+    if (x.every) out.push("every " + x.every);
     if (x.lead && a > 0 && d >= 0) out.push(`start in ${a}d`);
     return out.filter(Boolean).join(", ");
   }
@@ -850,8 +918,7 @@
       <p class="say">${esc(brief(first))}</p>
       <div class="acts"><button type="button" class="go" data-act="start" data-id="${first.id}">Start</button>
         <button type="button" data-act="done" data-id="${first.id}">Done</button>
-        <button type="button" data-act="later" data-id="${first.id}" aria-expanded="${laterOpen}">Later</button></div>
-      ${laterOpen ? laterChips(first) : ""}`;
+        <button type="button" data-act="snooze" data-id="${first.id}" data-n="1">Skip</button></div>`;
   }
   function laterChips(x) {
     return `<div class="later">${[[1, "Tomorrow"], [3, "3 days"], [7, "Next week"]].map(([n, t]) => `<button type="button" class="chip" data-act="snooze" data-id="${x.id}" data-n="${n}">${t}</button>`).join("")}</div>`;
@@ -871,14 +938,79 @@
   const introEl = document.getElementById("intro"), iList = document.getElementById("i-list");
   let pasted = null, addedNow = [];
   const EXAMPLES = ["Call landlord tomorrow", "LCA exam 19.02 8:30", "Visa expires 30.06.2027"];
-  function leadWords(n) { return n === 56 ? "2 months" : n % 7 === 0 ? (n === 7 ? "1 week" : `${n / 7} weeks`) : n === 1 ? "1 day" : `${n} days`; }
-  function previewText(p) {
-    return `<span>${p.date ? fmt(p.date) + (p.time ? " " + p.time : "") : "No date"}</span><span>${p.area === "uni" ? "Uni" : "Life"}</span>`;
+  function leadWords(n) { return n === 28 ? "1 month" : n === 56 ? "2 months" : n % 7 === 0 ? (n === 7 ? "1 week" : `${n / 7} weeks`) : n === 1 ? "1 day" : `${n} days`; }
+  /* ---- smart add: recognise a task you already have ---- */
+  const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const squash = t => t.toLowerCase().replace(/[^a-z0-9äöüß]/g, "");
+  function findTarget(text) {
+    const low = text.toLowerCase(), flat = squash(text), open = all().filter(x => !x.done);
+    const titles = [...new Set(open.map(x => x.title))];
+    let best = null, bestLen = 0, word = null;
+    titles.forEach(t => {
+      const f = squash(t); if (f.length < 3) return;
+      const hit = f.length <= 4 ? new RegExp("(^|[^a-z0-9])" + reEsc(t.toLowerCase()) + "([^a-z0-9]|$)").test(low) : flat.includes(f);
+      if (hit && f.length > bestLen) { best = t; bestLen = f.length; word = null; }
+    });
+    if (!best) {   // one distinctive word is enough, e.g. "circular" for Circular Models
+      const words = low.match(/[a-zäöüß]{6,}/g) || [];
+      const hits = titles.filter(t => t.toLowerCase().split(/\s+/).some(tw => tw.length >= 6 && words.includes(tw)));
+      if (hits.length === 1) { best = hits[0]; word = hits[0].toLowerCase().split(/\s+/).find(tw => words.includes(tw)); }
+    }
+    if (!best) return null;
+    let group = open.filter(x => x.title === best);
+    const main = group.filter(x => x.kind !== "task"); if (main.length) group = main;
+    if (group.length > 1) {
+      const pref = group.filter(x => [x.sub, KINDS[x.kind].label].some(v => v && v.toLowerCase().split(/\s+/).some(w => w.length >= 4 && low.includes(w))));
+      if (pref.length) group = pref;
+      group.sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+    }
+    return { item:group[0], title:best, word };
+  }
+  function interpret(text) {
+    if (/^\s*new\s+/i.test(text)) return { kind:"new", text:text.replace(/^\s*new\s+/i, "") };
+    const T = findTarget(text); if (!T) return { kind:"new", text };
+    const p = parseFull(text), low = text.replace(URL_RE, " ").toLowerCase(), it = T.item;
+    const titleRe = new RegExp(T.word ? "\\b" + reEsc(T.word) + "\\b" : T.title.split("").filter(c => /\S/.test(c)).map(reEsc).join("\\s*"), "i");
+    if (p.urls.length) { const body = text.replace(URL_RE, " ").replace(titleRe, " ").replace(/\b(link|note|notiz)\b\s*:?/gi, " ").replace(/\s{2,}/g, " ").trim();
+      return { kind:"note", item:it, note:[body, ...p.urls].filter(Boolean).join("\n") }; }
+    let rest = p.title.replace(titleRe, " ").replace(/\b(moved?|changed?|postponed|rescheduled|verschoben)(\s+(to|auf))?\b/gi, " ").replace(/\b(is now|now)\b/gi, " ").replace(/\s{2,}/g, " ").trim();
+    rest = rest.replace(/^[\s:,\-–]+|[\s:,\-–]+$/g, "").replace(/^(for|für|of|zu|the)\s+/i, "").trim();
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    if (/^\s*(done|finished|erledigt|fertig)\b/i.test(text) || /\b(is done|done|erledigt|fertig)\s*$/i.test(text)) return { kind:"done", item:it };
+    const nm = text.match(/\b(?:note|notiz)\s*:?\s*(.+)$/i);
+    if (nm || /\b(remember|bring|mitbringen)\b/i.test(low)) {
+      const body = (nm ? nm[1] : rest).trim(); return { kind:"note", item:it, note:cap(body || text) };
+    }
+    if (p.date && !p.every && (/\b(moved?|is now|now|changed?|postponed|rescheduled|new date|verschoben|jetzt)\b/i.test(low) || !rest))
+      return { kind:"move", item:it, date:p.date, time:p.time };
+    if (!rest) return { kind:"new", text };
+    return { kind:"step", item:it, sub:cap(rest), date:p.date, time:p.time };
+  }
+  function previewText(v) {
+    const r = interpret(v), when = (d, t) => d ? fmt(d) + (t ? " " + t : "") : "No date";
+    if (r.kind === "step") return `<span>Step for <b>${esc(r.item.title)}</b></span><span>${when(r.date, r.time)}</span>`;
+    if (r.kind === "move") return `<span>Moves <b>${esc(r.item.title)}</b></span><span>${when(r.date, r.time)}</span>`;
+    if (r.kind === "note") return `<span>Note for <b>${esc(r.item.title)}</b></span>`;
+    if (r.kind === "done") return `<span>Marks <b>${esc(r.item.title)}</b> done</span>`;
+    const p = parseFull(r.text);
+    if (!p.date) return `<span>Loose</span>`;
+    return `<span>${when(p.date, p.time)}${p.every ? ", every " + p.every : ""}</span><span>${p.area === "uni" ? "Uni" : "Life"}</span>`;
   }
   function updatePreview() {
     const v = pasted || addIn.value; exEl.hidden = true;
+    renderFind(pasted ? "" : v);
     if (!v.trim()) { prevEl.hidden = true; return; }
-    prevEl.hidden = false; prevEl.innerHTML = previewText(parseText(v));
+    prevEl.hidden = false; prevEl.innerHTML = previewText(pasted ? parseText(pasted).title : v);
+  }
+  const findEl = document.getElementById("i-find"), sortBtn = document.getElementById("i-sort");
+  function renderFind(v) {
+    const words = v.toLowerCase().replace(URL_RE, " ").split(/\s+/).filter(w => w.length >= 3);
+    let hits = [];
+    if (words.length) hits = all().filter(x => { const hay = (x.title + " " + x.sub + " " + x.note).toLowerCase(); return words.every(w => hay.includes(w)); })
+      .sort((a, b) => (a.done - b.done) || (a.date || "9").localeCompare(b.date || "9")).slice(0, 5);
+    findEl.innerHTML = hits.map(x => `<button type="button" class="f-row ${x.done ? "done" : ""}" data-act="find-open" data-id="${x.id}">${glyph(x)}<span class="n">${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span><span class="d">${x.done ? "✓" : x.date ? fmt(x.date) : ""}</span></button>`).join("");
+    const n = all().filter(isLoose).length;
+    sortBtn.hidden = !!v.trim() || !n; sortBtn.textContent = `Sort ${n} loose`;
   }
   exEl.innerHTML = EXAMPLES.map(t => `<button type="button" data-ex="${esc(t)}">${esc(t)}</button>`).join("");
   exEl.addEventListener("mousedown", e => e.preventDefault());
@@ -890,18 +1022,37 @@
   });
   function addTyped() {
     const v = addIn.value.trim(); if (!v) return false;
-    const p = parseText(pasted ? pasted : v);
-    if (pasted) p.title = v === parseText(pasted).title ? p.title : v;
-    const x = mk({ title:p.title, area:p.area, kind:p.kind, date:p.date, time:p.time, lead:p.lead, note:p.note || "" });
-    all().push(x); save();
-    addIn.value = ""; pasted = null; addedNow.unshift(x.id);
+    const r = pasted ? { kind:"new", text:pasted } : interpret(v);
+    const entry = applyR(r, v);
+    save();
+    addIn.value = ""; pasted = null; addedNow.unshift(entry);
     renderAdded(); updatePreview();
     return true;
   }
+  function applyR(r, v) {
+    let entry;
+    if (r.kind === "new") {
+      const p = parseFull(r.text); if (pasted) p.title = v === parseText(pasted).title ? p.title : v;
+      const x = mk({ title:p.title, area:p.area, kind:p.kind, date:p.date, time:p.time, lead:p.lead, note:p.note || "", every:p.every, loose:!p.date && !pasted });
+      all().push(x);
+      entry = { x, title:x.title, small:x.date ? fmt(x.date) + (x.time ? " " + x.time : "") + (x.every ? ", every " + x.every : "") : "Loose", undo:() => { state.__items = all().filter(z => z !== x); } };
+    } else if (r.kind === "step") {
+      const it = r.item, x = mk({ title:it.title, sub:r.sub, area:it.area, kind:"task", date:r.date || "", time:r.time || "", lead:0 });
+      all().push(x);
+      entry = { x, title:`${it.title}, ${lc(r.sub)}`, small:r.date ? fmt(r.date) + (r.time ? " " + r.time : "") : "No date", undo:() => { state.__items = all().filter(z => z !== x); } };
+    } else {
+      const it = r.item, before = { date:it.date, time:it.time, snooze:it.snooze, note:it.note, done:it.done, doneAt:it.doneAt };
+      if (r.kind === "move") { it.date = r.date; if (r.time) it.time = r.time; it.snooze = ""; }
+      if (r.kind === "note") it.note = (it.note ? it.note.trim() + "\n" : "") + r.note;
+      if (r.kind === "done") { it.done = true; it.doneAt = TODAY; it.snooze = ""; }
+      entry = { x:it, title:it.title, small:r.kind === "move" ? "Moved to " + fmt(r.date) : r.kind === "note" ? "Note added" : "Done",
+        undo:() => Object.assign(it, before) };
+    }
+    return entry;
+  }
   addForm.addEventListener("submit", e => { e.preventDefault(); addTyped(); addIn.focus(); });
   function renderAdded() {
-    const xs = addedNow.map(byId).filter(Boolean);
-    iList.innerHTML = xs.map(x => `<div class="i-row">${glyph(x)}<span class="n">${esc(x.title)}<small>${x.date ? fmt(x.date) + (x.time ? " " + x.time : "") : "No date"}</small></span><button type="button" class="x-btn" data-act="i-undo" data-id="${x.id}" aria-label="Undo">×</button></div>`).join("");
+    iList.innerHTML = addedNow.map((e, i) => `<div class="i-row">${glyph(e.x)}<span class="n">${esc(e.title)}<small>${esc(e.small)}</small></span><button type="button" class="x-btn" data-act="i-undo" data-i="${i}" aria-label="Undo">×</button></div>`).join("");
   }
   function openIntro() {
     addedNow = []; renderAdded(); updatePreview();
@@ -909,11 +1060,10 @@
     introEl.classList.remove("off"); introEl.inert = false;
     if (matchMedia("(pointer:fine)").matches) setTimeout(() => addIn.focus(), 60);
   }
-  function closeIntro() {
-    addTyped();
+  function closeIntro(keep = true) {
+    if (keep) addTyped();
     addIn.blur(); introEl.classList.add("off"); introEl.inert = true;
-    const xs = addedNow.map(byId).filter(Boolean);
-    if (xs.some(x => !inTab(x))) setTab("all"); else refresh();
+    if (addedNow.some(e => !inTab(e.x))) setTab("all"); else refresh();
   }
 
   /* toast */
@@ -928,6 +1078,11 @@
   function setTab(t) { tab = t; try { localStorage.setItem(KEY + "-tab", t); } catch (e) {} laterOpen = false; moons = []; refresh(); }
   function markDone(x, on = true) {
     const m = on && moons.find(z => z.it.id === x.id);
+    if (on && x.every && x.date) {
+      const prev = x.date; let d = advance(x.date, x.every); while (d < TODAY) d = advance(d, x.every);
+      x.date = d; x.snooze = ""; save(); laterOpen = false; if (m) launch(m); refresh();
+      toast(`Next: ${fmt(d)}`, [["Undo", () => { x.date = prev; save(); refresh(); }]]); return;
+    }
     x.done = on; x.doneAt = on ? TODAY : ""; x.snooze = ""; save(); laterOpen = false;
     if (m) launch(m);
     refresh();
@@ -943,9 +1098,9 @@
   function renderSheet() {
     if (!cur) return;
     const top = sheet.scrollTop;
-    const f = { item:itemSheet, list:listSheet, week:weekSheet, progress:progressSheet, menu:menuSheet, help:helpSheet, remind:remindSheet, sync:syncSheet }[cur.kind];
+    const f = { item:itemSheet, list:listSheet, dates:datesSheet, sort:sortSheet, week:weekSheet, progress:progressSheet, menu:menuSheet, help:helpSheet, remind:remindSheet, sync:syncSheet }[cur.kind];
     const html = f ? f() : ""; if (!cur) return;
-    sheet.innerHTML = `<div class="grab"></div>` + html; sheet.scrollTop = top;
+    sheet.innerHTML = html; sheet.scrollTop = top;
   }
 
   function itemSheet() {
@@ -953,14 +1108,19 @@
     if (!cur.edit) {
       const note = (x.note || "").trim();
       return `<div class="sh-top"><span></span>${closeBtn}</div>
-        <h2 class="do">${esc(x.title)}</h2>
-        <p class="say">${esc(brief(x))}</p>
-        ${note ? `<p class="tipline" style="white-space:pre-line">${esc(note.length > 160 ? note.slice(0, 158) + "…" : note)}</p>` : ""}
-        ${x.done ? `<div class="row3"><button type="button" class="bigbtn" data-act="undone" data-id="${x.id}">Not done</button></div>`
+        <h2 class="do" data-act="iedit" style="cursor:text">${esc(x.title)}</h2>
+        <p class="say" data-act="iedit" style="cursor:text">${esc(brief(x))}</p>
+        ${!x.done && x.kind !== "task" ? (() => { const st = all().filter(z => z.id !== x.id && z.title === x.title && z.kind === "task" && (!z.done || z.doneAt === TODAY)).sort((a, b) => (a.date || "9").localeCompare(b.date || "9"));
+          return `<div class="steps">${st.map(z => `<div class="step ${z.done ? "ok" : ""}"><button type="button" class="tick" data-act="steptick" data-id="${z.id}" aria-label="${z.done ? "Undo" : "Tick off"}"></button><input type="text" class="n" data-step="${z.id}" value="${esc(z.sub || "Step")}" enterkeyhint="done" aria-label="Step"><span class="d">${z.date ? fmt(z.date) : ""}</span></div>`).join("")}
+            <form class="step-add" data-id="${x.id}"><input type="text" enterkeyhint="done" placeholder="Add a step" aria-label="Add a step"></form></div>`; })() : ""}
+        ${(() => { const urls = [...new Set(note.match(URL_RE) || [])], txt = note.replace(URL_RE, "").replace(/\n{3,}/g, "\n\n").trim();
+          const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "Link"; } };
+          return (txt ? `<p class="tipline" style="white-space:pre-line">${esc(txt.length > 160 ? txt.slice(0, 158) + "…" : txt)}</p>` : "")
+            + (urls.length ? `<div class="links">${urls.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join("")}</div>` : ""); })()}
+        ${x.done ? `<div class="row3"><button type="button" class="bigbtn" data-act="undone" data-id="${x.id}">Not done</button><button type="button" class="bigbtn" data-act="iedit">Edit</button></div>`
           : `<div class="acts" style="margin-top:20px"><button type="button" class="go" data-act="start" data-id="${x.id}">Start</button>
             <button type="button" data-act="done" data-id="${x.id}">Done</button>
-            <button type="button" data-act="ilater" data-id="${x.id}">Later</button></div>${cur.later ? laterChips(x) : ""}`}
-        <button type="button" class="linkbtn" style="color:var(--pine)" data-act="iedit">Edit</button>`;
+            <button type="button" data-act="iedit">Edit</button></div>`}`;
     }
     return `<div class="sh-top"><div class="chips">
         <button type="button" class="chip ${x.area === "uni" ? "sel" : ""}" data-act="iarea" data-v="uni">Uni</button>
@@ -969,8 +1129,10 @@
         <input type="text" data-f="sub" value="${esc(x.sub)}" placeholder="Details" style="margin-top:8px" aria-label="Details"></div>
       <div class="block"><div class="chips">${AREA_KINDS[x.area].map(k => `<button type="button" class="chip ${x.kind === k ? "sel" : ""}" data-act="ikind" data-v="${k}">${KINDS[k].label}</button>`).join("")}</div></div>
       <div class="block"><div class="two"><input type="date" data-f="date" value="${esc(x.date)}" aria-label="Date"><input type="time" data-f="time" value="${esc(x.time)}" aria-label="Time"></div></div>
-      ${x.date ? `<div class="block"><div class="lbl">Remind</div><div class="chips">${LEADS.map(([v, t]) => `<button type="button" class="chip ${+x.lead === v ? "sel" : ""}" data-act="ilead" data-v="${v}">${v ? t : "Same day"}</button>`).join("")}</div></div>` : ""}
-      <div class="block"><textarea data-f="note" rows="3" placeholder="Notes" aria-label="Notes">${esc(x.note)}</textarea></div>
+      ${x.date ? `<div class="block"><div class="lbl">Remind</div><div class="chips">${(() => { const near = LEADS.reduce((a, b) => Math.abs(b[0] - (+x.lead || 0)) < Math.abs(a[0] - (+x.lead || 0)) ? b : a)[0];
+          return LEADS.map(([v, t]) => `<button type="button" class="chip ${near === v ? "sel" : ""}" data-act="ilead" data-v="${v}">${t}</button>`).join(""); })()}</div></div>` : ""}
+      ${x.date ? `<div class="block"><div class="lbl">Repeats</div><div class="chips">${[["", "Once"], ["week", "Week"], ["month", "Month"], ["semester", "Semester"], ["year", "Year"]].map(([v, t]) => `<button type="button" class="chip ${(x.every || "") === v ? "sel" : ""}" data-act="ievery" data-v="${v}">${t}</button>`).join("")}</div></div>` : ""}
+      <div class="block"><textarea data-f="note" rows="3" placeholder="Notes, links" aria-label="Notes">${esc(x.note)}</textarea></div>
       <div class="row3"><button type="button" class="bigbtn dark" data-act="iview">Done</button><button type="button" class="bigbtn" data-act="del" data-id="${x.id}" style="border-color:var(--red);color:var(--red)">Delete</button></div>`;
   }
 
@@ -979,12 +1141,47 @@
     return `<button type="button" class="lrow ${x.done ? "done" : ""}" data-act="open" data-id="${x.id}">${glyph(x)}
       <span class="n">${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span><span class="d ${cls}">${x.done ? "✓" : n == null ? "" : short(n)}</span></button>`;
   }
+  function datesSheet() {
+    const xs = all().filter(x => inTab(x) && !x.done), main = xs.filter(x => x.kind !== "task");
+    const late = xs.filter(x => x.date && x.date < TODAY).sort((a, b) => a.date.localeCompare(b.date));
+    const up = xs.filter(x => x.date && x.date >= TODAY).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+    const nod = main.filter(x => !x.date && !isLoose(x));
+    const r = x => { const n = days(x.date), d = parseD(x.date);
+      return `<button type="button" class="drow ${x.kind === "task" ? "st" : ""}" data-act="open" data-id="${x.id}"><span class="dd ${n < 0 ? "late" : n <= 7 ? "on" : ""}"><b>${d.getDate()}</b>${WK[d.getDay()]}</span>
+        <span class="n">${esc(x.title)}<small>${esc(x.sub || KINDS[x.kind].label)}${x.time ? ", " + x.time : ""}</small></span><span class="in">${n === 0 ? "Today" : n < 0 ? short(n) : n + "d"}</span></button>`; };
+    let html = late.length ? `<div class="grp late"><span>Overdue</span></div>${late.map(r).join("")}` : "", m = "";
+    up.forEach(x => { const d = parseD(x.date), k = d.getFullYear() * 12 + d.getMonth();
+      if (k !== m) { m = k; html += `<div class="grp"><span>${["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]}${d.getFullYear() !== today.getFullYear() ? " " + d.getFullYear() : ""}</span></div>`; }
+      html += r(x); });
+    if (nod.length) html += `<div class="grp"><span>No date</span></div>${nod.map(row).join("")}`;
+    return `<div class="sh-top"><h2>Dates</h2>${closeBtn}</div>${html || `<p class="say">Nothing coming up.</p>`}`;
+  }
+  let sortSkip = [];
+  function sortSheet() {
+    const xs = all().filter(x => isLoose(x) && !sortSkip.includes(x.id)), x = xs[0];
+    if (!x) return `<div class="sh-top"><h2>Sorted</h2>${closeBtn}</div><p class="say">Nothing loose.</p>`;
+    return `<div class="sh-top"><span class="say" style="margin:0">${xs.length} loose</span>${closeBtn}</div>
+      <h2 class="do">${esc(x.title)}</h2>${x.note ? `<p class="say">${esc(x.note.replace(URL_RE, "").trim().slice(0, 120))}</p>` : ""}
+      <form class="sort-in" data-id="${x.id}"><input type="text" enterkeyhint="done" placeholder="Date or task name" aria-label="Date or task name"></form>
+      <div class="acts"><button type="button" data-act="sort-keep" data-id="${x.id}">Keep</button><button type="button" data-act="sort-drop" data-id="${x.id}">Drop</button></div>`;
+  }
+  sheet.addEventListener("submit", e => {
+    const f = e.target.closest(".sort-in"); if (!f) return; e.preventDefault();
+    const x = byId(f.dataset.id), v = f.querySelector("input").value.trim(); if (!x || !v) return;
+    const r = interpret(x.title + " " + v);
+    if (r.kind === "new") { const p = parseFull(v); if (!p.date) { f.querySelector("input").value = ""; f.querySelector("input").placeholder = "Add a date like 12.01 or friday"; return; }
+      x.date = p.date; x.time = p.time || ""; x.every = p.every || x.every; x.loose = false; toast(`${esc(x.title)}, ${fmt(p.date)}`); }
+    else { if (r.kind === "note" && !/\b(note|notiz)\b/i.test(v)) r.note = x.title + (x.note ? "\n" + x.note : "");
+      if (r.kind === "step" && !r.sub) r.sub = x.title;
+      applyR(r, v); state.__items = all().filter(z => z !== x); toast(`Into ${esc(r.item.title)}`); }
+    save(); refresh(); renderSheet(); const n = sheet.querySelector(".sort-in input"); if (n) n.focus();
+  });
   function listSheet() {
     const xs = all().filter(inTab), open = xs.filter(x => !x.done);
     const by = (a, b) => (a.date || "9").localeCompare(b.date || "9");
     const grp = (label, list, cls) => list.length ? `<div class="grp ${cls || ""}"><span>${label}</span></div>${list.sort(by).map(row).join("")}` : "";
     const late = open.filter(x => x.date && x.date < TODAY), now = open.filter(x => x.date && x.date >= TODAY && days(actBy(x)) <= 0);
-    const soon = open.filter(x => x.date && days(actBy(x)) > 0), nod = open.filter(x => !x.date);
+    const soon = open.filter(x => x.date && days(actBy(x)) > 0), nod = open.filter(x => !x.date && !isLoose(x));
     const done = xs.filter(x => x.done).sort((a, b) => (b.doneAt || "").localeCompare(a.doneAt || "")).slice(0, 10);
     return `<div class="sh-top"><h2>All</h2>${closeBtn}</div>
       ${grp("Overdue", late, "late")}${grp("Now", now, "on")}${grp("Later", soon)}${grp("No date", nod)}${grp("Done", done)}`;
@@ -1016,15 +1213,13 @@
   function menuSheet() {
     return `<div class="sh-top"><h2>Menu</h2>${closeBtn}</div>
       <div class="block">
-        <button type="button" class="mitem" data-act="list">All</button>
+        ${all().some(isLoose) ? `<button type="button" class="mitem" data-act="sort">Loose<small>${all().filter(isLoose).length}</small></button>` : ""}
         <button type="button" class="mitem" data-act="week">Week</button>
         <button type="button" class="mitem" data-act="progress">Progress</button>
-        <button type="button" class="mitem" data-act="replay">Replay</button>
         <button type="button" class="mitem" data-act="remind">Reminders</button>
         <button type="button" class="mitem" data-act="sync">Sync${cfg ? `<small>${syncState.ok === false ? "Not syncing" : "On"}</small>` : ""}</button>
+        <button type="button" class="mitem" data-act="replay">Replay</button>
         ${installEvt && !standalone ? `<button type="button" class="mitem" data-act="install">Install</button>` : ""}
-        <button type="button" class="mitem" data-act="export">Backup</button>
-        <button type="button" class="mitem" data-act="import">Restore</button>
       </div>`;
   }
   function remindSheet() {
@@ -1036,6 +1231,22 @@
   }
   function helpSheet() { return ""; }
 
+  sheet.addEventListener("submit", e => {
+    const f = e.target.closest(".step-add"); if (!f) return; e.preventDefault();
+    const v = f.querySelector("input").value.trim(), it = byId(f.dataset.id); if (!v || !it) return;
+    const p = parseText(v), sub = p.title.charAt(0).toUpperCase() + p.title.slice(1);
+    all().push(mk({ title:it.title, sub, area:it.area, kind:"task", date:p.date || "", time:p.time || "", lead:0 }));
+    save(); refresh(); renderSheet();
+    const n = sheet.querySelector(".step-add input"); if (n) n.focus();
+  });
+  sheet.addEventListener("change", e => {   // edit a step in place; add a date to move it; clear it to delete
+    const id = e.target.dataset.step; if (!id) return; const z = byId(id); if (!z) return;
+    const v = e.target.value.trim();
+    if (!v) state.__items = all().filter(q => q !== z);
+    else { const p = parseText(v); if (p.date) { z.date = p.date; z.time = p.time || z.time; z.sub = p.title.charAt(0).toUpperCase() + p.title.slice(1); } else z.sub = v; }
+    save(); refresh(); renderSheet();
+  });
+  sheet.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.step) { e.preventDefault(); e.target.blur(); } });
   /* sheet inputs */
   sheet.addEventListener("input", e => {
     const f = e.target.dataset.f; if (!f || !cur || cur.kind !== "item") return;
@@ -1056,7 +1267,7 @@
       case "replay": return startReplay();
       case "intro": return openIntro();
       case "intro-go": return closeIntro();
-      case "i-undo": { state.__items = all().filter(z => z.id !== el.dataset.id); addedNow = addedNow.filter(id => id !== el.dataset.id); save(); renderAdded(); updatePreview(); return; }
+      case "i-undo": { const e = addedNow[+el.dataset.i]; if (e) { e.undo(); addedNow.splice(+el.dataset.i, 1); save(); renderAdded(); updatePreview(); } return; }
       case "copy-link": { const l = personalLink(); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast("Link copied"), () => { const i = sheet.querySelector("#s-link"); i.select(); toast("Copy it from the box"); }); return; }
       case "use-link": return useLink();
       case "forget": if (confirm("Remove Orb and your key from this device? Everything stays in your private repository.")) {
@@ -1065,7 +1276,8 @@
       case "menu": return openSheet({ kind:"menu" });
       case "close": return closeSheet();
       case "open": return cur ? (cur = { kind:"item", id:el.dataset.id }, sheet.scrollTop = 0, renderSheet()) : openSheet({ kind:"item", id:el.dataset.id });
-      case "list": case "week": case "progress": case "help":
+      case "sort": if (!introEl.classList.contains("off")) closeIntro(false);
+      case "list": case "dates": case "week": case "progress": case "help":
         return cur ? (cur = { kind:act }, sheet.scrollTop = 0, renderSheet()) : openSheet({ kind:act });
       case "start": if (cur) { cur = null; ov.classList.remove("on"); } return startFocus(el.dataset.id);
       case "done": if (x) { if (cur) closeSheet(); markDone(x); } return;
@@ -1075,6 +1287,11 @@
         toast(`Moved to ${el.dataset.n === "1" ? "tomorrow" : fmt(x.snooze)}`, [["Undo", () => { x.snooze = ""; save(); refresh(); }]]); } return;
       case "del": if (x && confirm("Delete this?")) { state.__items = all().filter(z => z !== x); save(); closeSheet(); } return;
       case "iedit": cur.edit = true; sheet.scrollTop = 0; return renderSheet();
+      case "sort-keep": sortSkip.push(el.dataset.id); renderSheet(); return;
+      case "sort-drop": { const z = byId(el.dataset.id); if (z) { state.__items = all().filter(q => q !== z); save(); toast("Dropped", [["Undo", () => { all().push(z); save(); }]]); renderSheet(); } return; }
+      case "find-open": { const id = el.dataset.id; addIn.value = ""; closeIntro(false); openSheet({ kind:"item", id }); return; }
+      case "ievery": if (x) { x.every = el.dataset.v; save(); renderSheet(); } return;
+      case "steptick": if (x) { x.done = !x.done; x.doneAt = x.done ? TODAY : ""; save(); refresh(); renderSheet(); } return;
       case "iview": cur.edit = false; sheet.scrollTop = 0; return renderSheet();
       case "ilater": cur.later = !cur.later; return renderSheet();
       case "iarea": case "ikind": case "ilead": {
@@ -1227,10 +1444,10 @@
         const end = shift(d, 6);
         const starts = open.filter(x => x.lead && actBy(x) >= d && actBy(x) <= end && actBy(x) !== x.date);
         const due = open.filter(x => x.date >= d && x.date <= end).sort((a, b) => a.date.localeCompare(b.date));
-        const n = starts.length + due.length + late.length;
-        if (!n) continue;
-        out.push({ date:d, title:`Your week: ${n} thing${n === 1 ? "" : "s"} to handle`,
-          lines:[...late.map(x => `Overdue: ${name(x)}`), ...starts.map(x => `Start ${name(x)} on ${WK[parseD(actBy(x)).getDay()]}`), ...due.map(x => `${name(x)}, ${WK[parseD(x.date).getDay()]} ${parseD(x.date).getDate()} ${MON[parseD(x.date).getMonth()]}${x.time ? " at " + x.time : ""}`)] });
+        const loose = all().filter(isLoose).length, n = starts.length + due.length + late.length;
+        if (!n && !loose) continue;
+        out.push({ date:d, title:n ? `Your week: ${n} thing${n === 1 ? "" : "s"} to handle` : `Sort ${loose} loose`,
+          lines:[...late.map(x => `Overdue: ${name(x)}`), ...starts.map(x => `Start ${name(x)} on ${WK[parseD(actBy(x)).getDay()]}`), ...due.map(x => `${name(x)}, ${WK[parseD(x.date).getDay()]} ${parseD(x.date).getDate()} ${MON[parseD(x.date).getMonth()]}${x.time ? " at " + x.time : ""}`), ...(n && loose ? [`Sort ${loose} loose`] : [])] });
         continue;
       }
       const starts = open.filter(x => x.lead && actBy(x) === d), due = open.filter(x => x.date === d);
@@ -1405,7 +1622,7 @@
       const status = syncState.ok === false ? `Not syncing: ${esc(syncState.msg)}` : t ? `Synced ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}` : "";
       return `<div class="sh-top"><h2>Sync</h2>${closeBtn}</div>
         <div class="block"><input type="text" id="s-link" class="linkbox" readonly value="${esc(personalLink())}" aria-label="Personal link"></div>
-        <div class="row3"><button type="button" class="bigbtn dark" data-act="copy-link">Copy link</button><button type="button" class="bigbtn" data-act="sync-now">Sync now</button></div>
+        <div class="row3"><button type="button" class="bigbtn dark" data-act="copy-link">Copy link</button><button type="button" class="bigbtn" data-act="sync-now">Sync now</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div>
         <p class="tipline">${status}</p>
         <button type="button" class="linkbtn" data-act="forget">Forget this device</button>`;
     }
@@ -1416,7 +1633,7 @@
       <div class="block" style="margin-top:32px"><input type="text" name="gh-owner" placeholder="GitHub username" autocapitalize="off" autocomplete="off" aria-label="GitHub username">
         <input type="text" name="gh-repo" value="orb-data" autocapitalize="off" autocomplete="off" aria-label="Private repository" style="margin-top:8px">
         <input type="password" name="gh-token" placeholder="Token" autocomplete="off" aria-label="Token" style="display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:16px;min-height:48px">
-        <button type="button" class="bigbtn" style="width:100%;margin-top:10px" data-act="sync-connect">Connect</button></div>`;
+        <button type="button" class="bigbtn" style="width:100%;margin-top:10px" data-act="sync-connect">Connect</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div>`;
   }
   addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(false); });
   addEventListener("online", () => syncNow(false));
