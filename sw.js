@@ -1,5 +1,5 @@
 /* Orb service worker: works offline, opens Orb from a notification, and (Android) sends the daily reminder */
-const VERSION = "orb-v23";
+const VERSION = "orb-v26";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "favicon.png", "archivo.woff2"];
 const DATA = "orbit-data";
 

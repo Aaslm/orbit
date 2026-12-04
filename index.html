@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#12352A">
+<meta name="orb-version" content="v26">
 <meta name="application-name" content="Orb">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Orb</title>
@@ -352,6 +353,56 @@
   @keyframes flick { from { transform:scaleY(.75); } to { transform:scaleY(1.15); } }
   .mv.lifting .mv-in > *:not(.mv-sp) { opacity:.25; pointer-events:none; transition:opacity .25s; }
   @media (prefers-reduced-motion: reduce) { .rocketbtn .fl, .rocketbtn .fl2 { animation:none; } }
+  /* the log */
+  .lg { --gx:max(22px, calc((100vw - 560px) / 2)); position:fixed; inset:0; z-index:21; visibility:hidden; opacity:0; transition:opacity .28s, visibility 0s .28s; color:#E4F2E8;
+    background:radial-gradient(1px 1px at 12% 18%, rgba(228,242,232,.6), transparent), radial-gradient(1px 1px at 78% 9%, rgba(228,242,232,.5), transparent), radial-gradient(1.4px 1.4px at 64% 34%, rgba(228,242,232,.45), transparent),
+      radial-gradient(1px 1px at 30% 62%, rgba(228,242,232,.4), transparent), radial-gradient(1.2px 1.2px at 88% 72%, rgba(228,242,232,.5), transparent), radial-gradient(1px 1px at 8% 88%, rgba(228,242,232,.4), transparent),
+      radial-gradient(ellipse at 50% 0%, #1F4A3B 0%, #12352A 55%, #0B2219 100%); }
+  .lg.on { visibility:visible; opacity:1; transition:opacity .28s; }
+  .lg-in { position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; padding:0 var(--gx) calc(110px + env(safe-area-inset-bottom)); }
+  .lg-bar { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; min-height:52px; padding-top:env(safe-area-inset-top); margin:0 -10px;
+    background:linear-gradient(#143A2E 60%, rgba(20,58,46,0)); }
+  .lg-bar .mv-ic.x { margin-left:auto; color:#E4F2E8; }
+  .lg-back { height:44px; padding:0 10px; font-weight:650; font-size:16px; color:#E4F2E8; }
+  .lg-saved { font-size:12.5px; color:rgba(228,242,232,.5); padding:0 10px; }
+  .lg-h { font-stretch:70%; font-weight:800; font-size:clamp(46px, 13vw, 64px); line-height:.95; }
+  .lg-sub { margin-top:6px; font-size:14px; color:rgba(228,242,232,.55); font-variant-numeric:tabular-nums; }
+  .lg-chips { display:flex; gap:8px; margin:18px calc(-1 * var(--gx)) 0; padding:0 var(--gx) 4px; overflow-x:auto; scrollbar-width:none; }
+  .lg-chips::-webkit-scrollbar { display:none; }
+  .lg .pill { flex:none; background:rgba(228,242,232,.08); color:#E4F2E8; } .lg .pill.sel { background:#E4F2E8; color:#12352A; }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; display:inline-block; box-shadow:0 0 8px currentColor; }
+  .lg-track { position:relative; margin-top:8px; padding-left:26px; }
+  .lg-track::before { content:""; position:absolute; left:6px; top:14px; bottom:0; width:1.5px; background:linear-gradient(rgba(228,242,232,.25), rgba(228,242,232,.04)); }
+  .lg-day { display:flex; gap:10px; align-items:baseline; padding:22px 0 4px; font-size:13px; color:rgba(228,242,232,.55); font-weight:600; }
+  .lg-day b { font-stretch:75%; font-weight:800; font-size:15px; color:#E4F2E8; letter-spacing:.02em; }
+  .lg-e { position:relative; display:block; width:100%; text-align:left; padding:12px 0 14px; border-bottom:1px solid rgba(228,242,232,.08); color:#E4F2E8; }
+  .lg-e .node { position:absolute; left:-25px; top:17px; width:11px; height:11px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, var(--c) 70%); box-shadow:0 0 10px var(--c); }
+  .lg-e .lg-top { display:flex; gap:10px; font-size:13px; font-weight:650; color:var(--c); } .lg-e .lg-top i { font-style:normal; color:rgba(228,242,232,.45); font-variant-numeric:tabular-nums; }
+  .lg-e .t { display:block; margin-top:4px; font-size:17px; font-weight:700; }
+  .lg-e .ex { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:3px; font-size:14.5px; line-height:1.4; color:rgba(228,242,232,.68); }
+  .lg-e .sent { display:inline-block; margin-top:8px; font-size:12.5px; font-weight:650; color:#9AA8FF; }
+  .lg-empty { padding:30px 0; color:rgba(228,242,232,.55); font-size:15px; }
+  .lg-new { position:fixed; right:max(22px, calc((100vw - 560px) / 2)); bottom:calc(22px + env(safe-area-inset-bottom)); height:56px; padding:0 24px; border-radius:28px; background:#E4F2E8; color:#12352A; font-weight:750; font-size:16px;
+    display:flex; align-items:center; gap:10px; box-shadow:0 12px 30px -10px rgba(0,0,0,.6); }
+  .lg-new span { font-size:24px; font-weight:500; margin-top:-2px; }
+  .ne-subs { margin-top:2px; }
+  .pill-in { flex:none; width:140px; height:34px; border-radius:17px; border:1.5px solid rgba(228,242,232,.5); background:none; color:#E4F2E8; padding:0 13px; font:inherit; font-size:13.5px; }
+  .pill-in:focus { outline:none; border-color:#E4F2E8; }
+  input.ne-title[type=text] { display:block; width:100%; margin-top:16px; border:0; background:none; padding:0; color:#E4F2E8; font:inherit; font-stretch:70%; font-weight:800; font-size:clamp(30px, 8.6vw, 42px); line-height:1.05; border-radius:0; }
+  input.ne-title[type=text]:focus { outline:none; }
+  input.ne-title::placeholder { color:rgba(228,242,232,.3); }
+  .ne-meta { margin-top:6px; font-size:13.5px; color:rgba(228,242,232,.5); font-variant-numeric:tabular-nums; }
+  .ne-body { display:block; width:100%; margin-top:16px; min-height:220px; border:0; background:none; resize:none; font:inherit; font-size:16.5px; line-height:1.6; color:#E4F2E8; padding:0; overflow:hidden; }
+  .ne-body:focus { outline:none; } .ne-body::placeholder { color:rgba(228,242,232,.35); }
+  .ne-sent { margin-top:18px; padding:10px 14px 6px; border-radius:12px; background:rgba(154,168,255,.08); }
+  .ne-sent p { font-size:12.5px; font-weight:700; color:#9AA8FF; margin-bottom:2px; }
+  .ne-sent .vrow { gap:12px; min-height:42px; border-bottom-color:rgba(228,242,232,.06); }
+  .ne-sent .ck { width:20px; height:20px; border-radius:5px; box-shadow:inset 0 0 0 1.8px #E4F2E8; position:relative; flex:none; }
+  .ne-sent .vrow.ok .ck { background:#E4F2E8; }
+  .ne-sent .n { flex:1; font-size:15px; font-weight:600; } .ne-sent .vrow.ok .n { text-decoration:line-through; opacity:.45; } .ne-sent .d { font-size:13px; color:rgba(228,242,232,.55); }
+  .ne-del { display:block; margin:28px 0 0; color:#FF8A7E; font-size:14px; font-weight:600; }
+  .fromlog { flex:none; font-size:11px; font-weight:700; color:#9AA8FF; padding:2px 6px; border-radius:6px; background:rgba(154,168,255,.12); }
+  .lgdot { width:10px; height:10px; border-radius:50%; flex:none; }
 </style>
 </head>
 <body>
@@ -363,7 +414,7 @@
     <button type="button" data-act="tab" data-t="uni">Uni</button>
     <button type="button" data-act="tab" data-t="life">Life</button>
   </nav>
-  <div class="top-r"><button class="menu-btn icon" type="button" data-act="dates" aria-label="Dates"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h16M3 11h16M3 17h10"/></svg></button><button class="menu-btn icon" type="button" data-act="intro" aria-label="Add">+</button><button class="menu-btn icon" type="button" data-act="menu" aria-label="Menu">⋯</button></div>
+  <div class="top-r"><button class="menu-btn icon" type="button" data-act="log" aria-label="Log"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h10.5a1.5 1.5 0 011.5 1.5v14a1.5 1.5 0 01-1.5 1.5H5z"/><path d="M5 2.5v17M9 7h5M9 10.5h5"/><circle cx="5" cy="6.5" r="1.3" fill="currentColor"/><circle cx="5" cy="15.5" r="1.3" fill="currentColor"/></svg></button><button class="menu-btn icon" type="button" data-act="dates" aria-label="Dates"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h16M3 11h16M3 17h10"/></svg></button><button class="menu-btn icon" type="button" data-act="intro" aria-label="Add">+</button><button class="menu-btn icon" type="button" data-act="menu" aria-label="Menu">⋯</button></div>
 </header>
 
 <section class="panel" id="bottom">
@@ -388,6 +439,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 <div class="tip" id="tip"></div>
+<div class="lg" id="lg" role="dialog" aria-modal="true" aria-label="Log"><div class="lg-in" id="lg-in"></div></div>
 <div class="mv" id="mv" role="dialog" aria-modal="true" aria-label="Task"><canvas id="mvc" aria-hidden="true"></canvas><div class="mv-labels" id="mv-labels"></div><div class="mv-in" id="mv-in"></div></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div class="focus" id="focus" role="dialog" aria-modal="true" aria-label="Focus session">
@@ -475,6 +527,7 @@
   function migrate(s) {
     if (!s || typeof s !== "object" || Array.isArray(s)) s = {};
     if (!Array.isArray(s.__sessions)) s.__sessions = [];
+    if (!Array.isArray(s.__notes)) s.__notes = [];
     if (!s.__deleted || typeof s.__deleted !== "object") s.__deleted = {};
     if (Array.isArray(s.__items)) { s.__items = s.__items.map(mk); return s; }
     // first run of this version: fold everything from earlier versions into one simple list
@@ -500,10 +553,10 @@
   // Change tracking for sync: an item gets a fresh stamp only when its content actually changed.
   const snap = new Map();
   const body = x => JSON.stringify({ ...x, u:0 });
-  function resetSnap() { snap.clear(); state.__items.forEach(x => snap.set(x.id, body(x))); }
+  function resetSnap() { snap.clear(); state.__items.forEach(x => snap.set(x.id, body(x))); (state.__notes || []).forEach(x => snap.set(x.id, body(x))); }
   function stamp() {
     const now = Date.now(), seen = new Set();
-    state.__items.forEach(x => { seen.add(x.id); const b = body(x); if (snap.get(x.id) !== b) { x.u = now; snap.set(x.id, b); } });
+    state.__items.concat(state.__notes || []).forEach(x => { seen.add(x.id); const b = body(x); if (snap.get(x.id) !== b) { x.u = now; snap.set(x.id, b); } });
     snap.forEach((_, id) => { if (!seen.has(id)) { state.__deleted[id] = now; snap.delete(id); } });
   }
   function save(local) {
@@ -615,7 +668,7 @@
     if (out.kind === "task" && out.area === "uni") out.lead = 0;
     if (/\b(book|buchen|reserve|reservieren)\b/.test(low)) out.lead = 14;
     // tidy the title
-    title = title.replace(/\s+(on|at|by|until|due|bis|am|um|fällig|the)\s*$/i, "").replace(/\s*[-–—:,·]+\s*$/, "")
+    title = title.replace(/\s+(on|at|by|before|until|due|bis|vor|am|um|fällig|the)\s*$/i, "").replace(/\s*[-–—:,·]+\s*$/, "")
       .replace(/^\s*(on|at|by|due)\s+/i, "").replace(/\s{2,}/g, " ").trim();
     if (!title) title = k.label;
     out.title = title.charAt(0).toUpperCase() + title.slice(1);
@@ -625,7 +678,7 @@
   }
 
   /* ======================= canvas world ======================= */
-  const cv = document.getElementById("cv"), g = cv.getContext("2d");
+  const cv = document.getElementById("cv"); let g = cv.getContext("2d");
   let W, H, DPR, CX, CY, RMAX, P, KX = 1, KY = 1;
   let ringTags = [], moons = [], labelHits = [], hover = null, hoverPlanet = false, mouse = { x:-999, y:-999, on:false };
   let phase = 0, speed = 1, last = performance.now(), target = null;
@@ -706,7 +759,7 @@
 
   // finished things launch out of the system
   let flyers = [], puffs = [];
-  function launch(m) { flyers.push({ x:m.x, y:m.y, vx:(m.x - CX) * .25, vy:0, u:Math.max(7, m.size * .8), t:0 }); }
+  function launch(m) { if (reduce) return; flyers.push({ x:m.x, y:m.y, vx:(m.x - CX) * .25, vy:0, u:Math.max(7, m.size * .8), t:0 }); }
   function rocket(f, g) {
     const u = f.u, ang = f.t < .45 ? 0 : Math.atan2(f.vy, f.vx) + Math.PI / 2, shake = f.t < .45 ? (Math.random() - .5) * 2.4 : 0;
     g.save(); g.translate(f.x + shake, f.y); g.rotate(ang);
@@ -744,6 +797,7 @@
   let sky = null;
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (MV && mvEl.classList.contains("grown") && !flyers.length) { requestAnimationFrame(frame); return; }
     speed += (((cur || focusOn || MV) ? 0 : (hover || hoverPlanet || finger) ? .08 : 1) - speed) * (finger ? .3 : .08);
     if (!reduce) phase += dt * speed;
     const t = now / 1000;
@@ -755,11 +809,17 @@
       else if (hoverPlanet) { const ts = todayStats(); tipEl.innerHTML = `<b>Today</b>${ts.min ? `${fm(ts.min)} focused so far.` : "No focus time yet."} Tap to start a session.`; placeTip(CX, CY - P - 10); }
       else tipEl.classList.remove("on");
     }
-    const bg = g.createRadialGradient(CX, CY, 0, CX, CY, Math.max(W, H) * .75);
-    bg.addColorStop(0, "#1F4A3B"); bg.addColorStop(.55, "#12352A"); bg.addColorStop(1, "#0A1F17");
-    g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    if (!sky || sky.w !== W || sky.h !== H) sky = { w:W, h:H, pts:Array.from({ length:Math.round(W * H / 5200) }, () => [Math.random() * W, Math.random() * H, .35 + Math.random() * 1.15, Math.random() * 6, .4 + Math.random() * .9]) };
-    sky.pts.forEach(([sx, sy, sr, ph, sp]) => { g.fillStyle = `rgba(228,242,232,${.18 + .22 * (reduce ? 1 : (1 + Math.sin(t * sp + ph)) / 2)})`; g.beginPath(); g.arc(sx, sy, sr, 0, 7); g.fill(); });
+    if (!sky || sky.w !== W || sky.h !== H || sky.cx !== CX || sky.cy !== CY) {
+      const c = document.createElement("canvas"); c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); const k = c.getContext("2d"); k.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const bg = k.createRadialGradient(CX, CY, 0, CX, CY, Math.max(W, H) * .75);
+      bg.addColorStop(0, "#1F4A3B"); bg.addColorStop(.55, "#12352A"); bg.addColorStop(1, "#0A1F17"); k.fillStyle = bg; k.fillRect(0, 0, W, H);
+      const pts = Array.from({ length:Math.round(W * H / 5200) }, () => [Math.random() * W, Math.random() * H, .35 + Math.random() * 1.15, Math.random() * 6, .4 + Math.random() * .9]);
+      pts.forEach(([sx, sy, sr]) => { k.fillStyle = "rgba(228,242,232,.28)"; k.beginPath(); k.arc(sx, sy, sr, 0, 7); k.fill(); });
+      k.fillStyle = k.createPattern(noise, "repeat"); k.fillRect(0, 0, W, H);
+      sky = { w:W, h:H, cx:CX, cy:CY, img:c, live:pts.filter((_, i) => i % 9 === 0) };
+    }
+    g.drawImage(sky.img, 0, 0, W, H);
+    if (!reduce) sky.live.forEach(([sx, sy, sr, ph, sp]) => { const a = .22 * Math.sin(t * sp + ph); if (a <= 0) return; g.fillStyle = `rgba(228,242,232,${a})`; g.beginPath(); g.arc(sx, sy, sr + .3, 0, 7); g.fill(); });
 
     drawStars(t);
     if (replay) { drawReplay(now, dt); g.fillStyle = noisePat; g.fillRect(0, 0, W, H); requestAnimationFrame(frame); return; }
@@ -809,7 +869,6 @@
       g.fillStyle = PINE; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, bx + w / 2, by + 13); g.restore();
     }
     g.restore(); slide *= .8; if (Math.abs(slide) < .5) slide = 0;
-    g.fillStyle = noisePat; g.fillRect(0, 0, W, H);
     requestAnimationFrame(frame);
   }
 
@@ -840,7 +899,7 @@
     ["tower", /\b(hotel|airbnb|booking|hostel|check-?in|checkout|unterkunft|stay|apartment rental|motel)\b/],
     ["arm", /\b(gym|fitness|workout|training|sport|run|running|laufen|joggen|yoga|swim|schwimmen|football|fu(ss|ß)ball|boxing|climb|bouldern|cycling|marathon|lift|push ?day|pull ?day|leg ?day|muscle)\b/]];
   function lifeIcon(x) { if (x.area !== "life") return null; const t = `${x.title} ${x.sub} ${x.note}`.toLowerCase(); const f = ICON_RE.find(([, re]) => re.test(t)); return f ? f[0] : null; }
-  function drawIcon(m, kind, s, edge) {
+  function drawIcon(m, kind, s, edge, still) {
     const { x, y } = m, u = s * .78, a = m.ang || 0;
     g.save(); g.translate(x, y); g.lineJoin = g.lineCap = "round";
     const lit = (c1, c2) => { const lg = g.createLinearGradient(-u, -u * 1.5, u, u * 1.5); lg.addColorStop(0, c1); lg.addColorStop(1, c2); return lg; };
@@ -880,11 +939,24 @@
       g.strokeStyle = "rgba(18,53,42,.45)"; g.lineWidth = 1.1; g.beginPath(); g.moveTo(-.85 * u, .45 * u); g.quadraticCurveTo(-.3 * u, .1 * u, .2 * u, .45 * u); g.stroke();
     } else if (kind === "heart") {
       const hg = g.createRadialGradient(-u * .5, -u * .6, u * .1, 0, 0, u * 1.8); hg.addColorStop(0, "#FF8F8F"); hg.addColorStop(.6, "#E5323C"); hg.addColorStop(1, "#A8121E");
-      g.fillStyle = hg; const k = 1 + (reduce ? 0 : Math.sin(performance.now() / 260) * .05); g.scale(k, k);
+      g.fillStyle = hg; const k = 1 + (reduce || still ? 0 : Math.sin(performance.now() / 260) * .05); g.scale(k, k);
       g.beginPath(); g.moveTo(0, 1.35 * u); g.bezierCurveTo(-2 * u, 0, -1.35 * u, -1.6 * u, 0, -.62 * u); g.bezierCurveTo(1.35 * u, -1.6 * u, 2 * u, 0, 0, 1.35 * u); g.fill();
       g.shadowBlur = 0; g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.ellipse(-.72 * u, -.55 * u, .28 * u, .16 * u, -.6, 0, 7); g.fill();
     }
     g.restore();
+  }
+  const SPR = new Map();
+  function sprite(key, s, paint) {   // paint(x, y) draws on g; we redirect g into a small offscreen canvas
+    let c = SPR.get(key); if (c) return c;
+    if (SPR.size > 260) SPR.clear();
+    const pad = Math.ceil(s * 2.2 + 6), size = Math.ceil((s * 2 + pad * 2) * DPR);
+    c = document.createElement("canvas"); c.width = c.height = size; const k = c.getContext("2d"); k.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const old = g; g = k; try { paint(s + pad, s + pad); } finally { g = old; }
+    c.half = s + pad; SPR.set(key, c); return c;
+  }
+  function blit(c, x, y, scale = 1, rot = 0, flip = false) {
+    g.save(); g.translate(x, y); if (rot) g.rotate(rot); if (flip) g.scale(-1, 1); if (scale !== 1) g.scale(scale, scale);
+    g.drawImage(c, -c.half, -c.half, c.half * 2, c.half * 2); g.restore();
   }
   function drawMoon(m) {
     if (m.vis <= 0) return;
@@ -892,22 +964,33 @@
     const col = m.late ? RED : m.act ? BLUE : PINE, edge = m.late ? SKYRED : m.act ? SKYBLUE : "rgba(228,242,232,.85)";
     const ic = m.set && lifeIcon(m.it);
     if (ic) { if (m.it.id === target) { g.save(); g.strokeStyle = SKYBLUE; g.lineWidth = 1.5; g.setLineDash([3, 3]); g.beginPath(); g.arc(m.x, m.y, s * 1.85, 0, 7); g.stroke(); g.restore(); }
-      g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4); drawIcon(m, ic, s, m.late || m.act ? edge : "rgba(18,53,42,.55)"); g.restore(); return; }
+      const st = m.late ? "l" : m.act ? "a" : "n", base = Math.max(4, Math.round(m.size)), sc = s / base;
+      const c = sprite(`i|${ic}|${st}|${base}|${DPR}`, base, (px, py) => drawIcon({ x:px, y:py, ang:ic === "plane" ? -Math.PI : -Math.PI / 2, late:m.late, act:m.act }, ic, base, m.late || m.act ? edge : "rgba(18,53,42,.55)", true));
+      let rot = 0, flip = false;
+      if (ic === "plane") rot = (m.ang || 0) + Math.PI;
+      if (ic === "train") { const r = (m.ang || 0) + Math.PI / 2; if (Math.cos(r) < 0) { rot = r + Math.PI; flip = true; } else rot = r; }
+      const beat = ic === "heart" && !reduce ? 1 + Math.sin(performance.now() / 260) * .05 : 1;
+      g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4); blit(c, m.x, m.y, sc * beat, rot, flip); g.restore(); return; }
     g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4);
     const shape = r => { g.beginPath();
       if (life) { const k = r * 1.18; g.moveTo(x, y - k); g.lineTo(x + k, y); g.lineTo(x, y + k); g.lineTo(x - k, y); g.closePath(); }
       else g.arc(x, y, r, 0, Math.PI * 2); };
     if (isT) { g.strokeStyle = SKYBLUE; g.lineWidth = 1.5; shape(s + 5); g.stroke(); }
-    if (!m.set) g.setLineDash([3, 3]);
-    if (!m.set) g.fillStyle = "rgba(228,242,232,.14)";
-    else { const lg = g.createRadialGradient(x - s * .42, y - s * .48, s * .08, x, y, s * 1.25);
-      if (m.late || m.act) { lg.addColorStop(0, m.late ? "#F07466" : "#6E7EF0"); lg.addColorStop(.6, col); lg.addColorStop(1, m.late ? "#9E2216" : "#1A2690"); }
-      else { lg.addColorStop(0, "#FFFFFF"); lg.addColorStop(.6, "#EAF4ED"); lg.addColorStop(1, "#B9D3C1"); }
-      g.fillStyle = lg; g.save(); g.shadowColor = m.late ? "rgba(255,122,107,.5)" : m.act ? "rgba(142,155,255,.5)" : "rgba(185,217,194,.35)"; g.shadowBlur = s * .7; g.shadowOffsetY = s * .25; shape(s); g.fill(); g.restore(); }
-    shape(s); if (!m.set) g.fill();
-    if (m.set && !life) for (let i = 0; i < 2; i++) { const a = hash(m.it.id + i) * 6.28, r = s * (.35 + hash(m.it.id + "c" + i) * .35);
-      g.fillStyle = (m.late || m.act) ? "rgba(0,0,0,.14)" : "rgba(18,53,42,.10)"; g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, s * (.14 + hash(m.it.id + "z" + i) * .1), 0, 7); g.fill(); }
-    shape(s); g.lineWidth = m.set ? 1.2 : 1.6; g.strokeStyle = edge; g.stroke(); g.setLineDash([]);
+    const body = (x, y, s) => { const shape = r => { g.beginPath();
+        if (life) { const k = r * 1.18; g.moveTo(x, y - k); g.lineTo(x + k, y); g.lineTo(x, y + k); g.lineTo(x - k, y); g.closePath(); }
+        else g.arc(x, y, r, 0, Math.PI * 2); };
+      if (!m.set) g.setLineDash([3, 3]);
+      if (!m.set) g.fillStyle = "rgba(228,242,232,.14)";
+      else { const lg = g.createRadialGradient(x - s * .42, y - s * .48, s * .08, x, y, s * 1.25);
+        if (m.late || m.act) { lg.addColorStop(0, m.late ? "#F07466" : "#6E7EF0"); lg.addColorStop(.6, col); lg.addColorStop(1, m.late ? "#9E2216" : "#1A2690"); }
+        else { lg.addColorStop(0, "#FFFFFF"); lg.addColorStop(.6, "#EAF4ED"); lg.addColorStop(1, "#B9D3C1"); }
+        g.fillStyle = lg; g.save(); g.shadowColor = m.late ? "rgba(255,122,107,.5)" : m.act ? "rgba(142,155,255,.5)" : "rgba(185,217,194,.35)"; g.shadowBlur = s * .7; g.shadowOffsetY = s * .25; shape(s); g.fill(); g.restore(); }
+      shape(s); if (!m.set) g.fill();
+      if (m.set && !life) for (let i = 0; i < 2; i++) { const a = hash(m.it.id + i) * 6.28, r = s * (.35 + hash(m.it.id + "c" + i) * .35);
+        g.fillStyle = (m.late || m.act) ? "rgba(0,0,0,.14)" : "rgba(18,53,42,.10)"; g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, s * (.14 + hash(m.it.id + "z" + i) * .1), 0, 7); g.fill(); }
+      shape(s); g.lineWidth = m.set ? 1.2 : 1.6; g.strokeStyle = edge; g.stroke(); g.setLineDash([]); };
+    const base = Math.max(4, Math.round(m.size)), st = m.late ? "l" : m.act ? "a" : m.set ? "n" : "u";
+    blit(sprite(`m|${m.it.id}|${life ? 1 : 0}|${st}|${base}|${DPR}`, base, (px, py) => body(px, py, base)), x, y, s / base);
     // kind marks inside Uni bodies: dot = exam, bar = paper
     const ink = (m.late || m.act) ? "#FFFFFF" : PINE;
     if (m.it.kind === "exam") { g.fillStyle = ink; g.beginPath(); g.arc(x, y, s * .32, 0, Math.PI * 2); g.fill(); }
@@ -1178,7 +1261,8 @@
     let hits = [];
     if (words.length) hits = all().filter(x => { const hay = (x.title + " " + x.sub + " " + x.note).toLowerCase(); return words.every(w => hay.includes(w)); })
       .sort((a, b) => (a.done - b.done) || (a.date || "9").localeCompare(b.date || "9")).slice(0, 5);
-    findEl.innerHTML = hits.map(x => `<button type="button" class="f-row ${x.done ? "done" : ""}" data-act="find-open" data-id="${x.id}">${glyph(x)}<span class="n">${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span><span class="d">${x.done ? "✓" : x.date ? fmt(x.date) : ""}</span></button>`).join("");
+    const nh = words.length ? notes().filter(n => { const hay = (n.course + " " + n.title + " " + n.body).toLowerCase(); return words.every(w => hay.includes(w)); }).slice(-3).reverse() : [];
+    findEl.innerHTML = nh.map(n => `<button type="button" class="f-row" data-act="find-note" data-id="${n.id}"><span class="lgdot" style="background:${subCol(n.course)}"></span><span class="n">${esc(n.title || n.course)}<small>Log, ${esc(n.course)}, ${fmt(n.day)}</small></span></button>`).join("") + hits.map(x => `<button type="button" class="f-row ${x.done ? "done" : ""}" data-act="find-open" data-id="${x.id}">${glyph(x)}<span class="n">${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span><span class="d">${x.done ? "✓" : x.date ? fmt(x.date) : ""}</span></button>`).join("");
     const n = all().filter(isLoose).length;
     sortBtn.hidden = !!v.trim() || !n; sortBtn.textContent = `Sort ${n} loose`;
   }
@@ -1387,7 +1471,9 @@
     if (SC.from && ge < 1) { cx = SC.from.x + (cx - SC.from.x) * ge; cy = SC.from.y + (cy - SC.from.y) * ge; R = SC.from.r + (R - SC.from.r) * ge; }
     const foc = inFocus(), p = foc ? Math.min(1, fEl() / F.len) : 0, full = ge >= 1 && !SC.closing;
     // stars
-    if (SC.stars) SC.stars.pts.forEach(([sx, sy, sr, ph]) => { G.fillStyle = `rgba(228,242,232,${(.25 + .25 * Math.sin(t * .8 + ph)) * ge})`; G.beginPath(); G.arc(sx, sy, sr, 0, 7); G.fill(); });
+    if (SC.stars) { if (!SC.stars.img) { const c = document.createElement("canvas"); c.width = Math.round(SC.w * d); c.height = Math.round(SC.h * d); const k = c.getContext("2d"); k.setTransform(d, 0, 0, d, 0, 0);
+        SC.stars.pts.forEach(([sx, sy, sr]) => { k.fillStyle = "rgba(228,242,232,.35)"; k.beginPath(); k.arc(sx, sy, sr, 0, 7); k.fill(); }); SC.stars.img = c; }
+      G.globalAlpha = ge; G.drawImage(SC.stars.img, 0, 0, SC.w, SC.h); G.globalAlpha = 1; }
     // spacetime bends under the moon while you work
     if (foc && full) {
       const A = R * (.45 + .7 * p), PW = Math.max(SC.w * .7, R * 4);
@@ -1446,6 +1532,7 @@
     bell:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
     note:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
     pen:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    log:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h11a1.5 1.5 0 011.5 1.5v15A1.5 1.5 0 0117 21H6zM6 3v18M10 8h5M10 12h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     link:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' };
   function renderMoon() {
     const x = MV && byId(MV.id); if (!x) { if (MV) closeMoon(); return; }
@@ -1472,12 +1559,13 @@
             ${x.date ? `<label class="pill">${IC.bell}<select data-mvf="lead" aria-label="Remind">${LEADS.map(([v, t]) => `<option value="${v}" ${v === lead ? "selected" : ""}>${v ? t + " before" : t}</option>`).join("")}</select></label>` : ""}
             <button type="button" class="pill" data-mv="notes">${IC.note}<span>${ntxt ? esc(ntxt.split("\n")[0].slice(0, 22)) : "Note"}</span></button>
             ${urls.map(u => `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${IC.link}<span>${esc(host(u))}</span></a>`).join("")}
+            ${(() => { const k = notes().filter(n => n.course.toLowerCase() === x.title.toLowerCase()).length; return x.area === "uni" || k ? `<button type="button" class="pill" data-mv="log">${IC.log}<span>${k ? k + (k === 1 ? " entry" : " entries") : "Log"}</span></button>` : ""; })()}
             <button type="button" class="pill" data-mv="area">${x.area === "uni" ? "Uni" : "Life"}</button></div>`}
         ${MV.notes && !foc ? `<textarea class="mv-note" data-mvf="note" rows="3" placeholder="Notes, links" aria-label="Notes">${esc(note)}</textarea>` : ""}
       </div>
       <div class="mv-list">
         ${st.map(z => `<div class="vrow ${z.done ? "ok" : ""} ${SC.hits[z.id] ? "new" : ""}"><button type="button" class="ck" data-mv="tick" data-id="${z.id}" aria-label="${z.done ? "Undo" : "Tick off"}"></button>
-          <input type="text" class="vt" data-step="${z.id}" value="${esc(z.sub || "Step")}" enterkeyhint="done" aria-label="Step">
+          <input type="text" class="vt" data-step="${z.id}" value="${esc(z.sub || "Step")}" enterkeyhint="done" aria-label="Step">${z.tip === "from notes" && !z.done ? `<span class="fromlog">log</span>` : ""}
           <label class="vd ${z.date && !z.done && z.date < TODAY ? "late" : ""}">${z.date ? fmt(z.date).replace(/^\w+ /, "") : IC.cal}<input type="date" class="ghost" data-stepdate="${z.id}" value="${esc(z.date)}" aria-label="Step date"></label>
           <button type="button" class="vx" data-mv="sdel" data-id="${z.id}" aria-label="Remove">×</button></div>`).join("")}
         <form class="v-add"><span class="box" aria-hidden="true"></span><input type="text" enterkeyhint="done" placeholder="Add a step" aria-label="Add a step"></form>
@@ -1507,6 +1595,7 @@
     if (a === "close") return closeMoon();
     if (a === "tick") return tickStep(el.dataset.id);
     if (a === "sdel") { const z = byId(el.dataset.id); if (z) { state.__items = all().filter(q => q !== z); save(); renderMoon(); toast("Removed", [["Undo", () => { all().push(z); save(); if (MV) renderMoon(); }]]); } return; }
+    if (a === "log") { const t = x.title, k = notes().some(n => n.course.toLowerCase() === t.toLowerCase()); closeMoon(() => { if (k) openLog(t); else { openLog(t); newNote(t); } }); return; }
     if (a === "notes") { MV.notes = !MV.notes; renderMoon(); const t = mvIn.querySelector(".mv-note"); if (t) t.focus(); return; }
     if (a === "area") { renameFamily(x, "area", x.area === "uni" ? "life" : "uni"); save(); return renderMoon(); }
     if (a === "del") { if (!MV.sure) { MV.sure = true; renderMoon(); setTimeout(() => { if (MV && MV.sure) { MV.sure = false; renderMoon(); } }, 3000); return; }
@@ -1514,6 +1603,7 @@
       toast("Deleted", [["Undo", () => { state.__items.push(...fam); save(); refresh(); }]]); return; }
     if (a === "undone") { x.done = false; x.doneAt = ""; save(); return renderMoon(); }
     if (a === "start") return startFocus(x.id);
+    if (a === "done" && reduce) { flushStep(); const id = x.id; return closeMoon(() => { const y = byId(id); if (y) markDone(y, true, true); }); }
     if (a === "done") { if (SC.fly) return; flushStep(); const id = x.id;
       SC.fly = { list:[{ x:SC.cx, y:SC.cy - SC.R * .15, vx:0, vy:0, u:Math.max(8, SC.R * .13), t:0 }], puffs:[] }; mvEl.classList.add("lifting");
       if (navigator.vibrate) navigator.vibrate([20, 40, 60]);
@@ -1542,13 +1632,99 @@
   function addStep(v) { const x = MV && byId(MV.id); v = (v || "").trim(); if (!x || !v) return null;
     const p = parseText(v), sub = p.title.charAt(0).toUpperCase() + p.title.slice(1);
     const z = mk({ title:x.title, sub, area:x.area, kind:"task", date:p.date || "", time:p.time || "", lead:0 }); all().push(z); save();
-    SC.hits[z.id] = performance.now(); return z; }
+    if (!reduce) SC.hits[z.id] = performance.now(); return z; }
   function flushStep() { const i = mvIn.querySelector(".v-add input"); if (i && i.value.trim()) { addStep(i.value); i.value = ""; return true; } return false; }
   mvIn.addEventListener("submit", e => { e.preventDefault(); const i = e.target.querySelector("input"); if (!addStep(i.value)) return;
     i.value = ""; renderMoon(); const n = mvIn.querySelector(".v-add input"); if (n) n.focus({ preventScroll:true });
     setTimeout(() => { const r = mvIn.querySelector(".vrow.new"); if (r) r.classList.remove("new"); }, 1200); });
   mvIn.addEventListener("focusout", e => { if (!e.target.closest || !e.target.closest(".v-add")) return;
     if (flushStep()) setTimeout(() => { if (MV && !(document.activeElement && document.activeElement.closest && document.activeElement.closest(".v-add"))) renderMoon(); }, 260); });
+
+  /* ---- the log: class notes, one place, grouped by day; todo lines become steps on that subject's moon ---- */
+  const LG = { on:false, filter:"", note:null }, lgEl = document.getElementById("lg"), lgIn = document.getElementById("lg-in");
+  const notes = () => state.__notes || (state.__notes = []);
+  const SUBCOL = ["#7FD1AE", "#E9B949", "#9AA8FF", "#FF9A86", "#7CC7F0", "#D6A2FF", "#C9E36B"];
+  function subCol(t) { const k = String(t).toLowerCase(), i = subjects().findIndex(c => c.t.toLowerCase() === k); return SUBCOL[(i < 0 ? Math.floor(hash(k) * 7) : i) % SUBCOL.length]; }
+  const sol = d => { const x = parseD(d), y0 = new Date(x.getFullYear(), 0, 0); return Math.round((x - y0) / 864e5); };
+  function subjects() {
+    const seen = new Map();
+    notes().slice().sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time)).forEach(n => { if (n.course && !seen.has(n.course.toLowerCase())) seen.set(n.course.toLowerCase(), { t:n.course, area:n.area || "uni" }); });
+    all().filter(x => !x.done && isMain(x) && x.area === "uni").forEach(x => { if (!seen.has(x.title.toLowerCase())) seen.set(x.title.toLowerCase(), { t:x.title, area:"uni" }); });
+    return [...seen.values()];
+  }
+  const TODO_RE = /^\s*(?:[-*•]\s*)?(?:todo|to-do|to do|\[ ?\])\s*:?\s*(.+)$/i;
+  function syncTodos(n) {   // each todo line becomes one step on the subject's moon, once
+    n.sent = n.sent || {};
+    (n.body || "").split("\n").forEach(line => { const m = line.match(TODO_RE); if (!m) return; const key = m[1].trim().toLowerCase(); if (!key || n.sent[key]) return;
+      const p = parseText(m[1].trim()), sub = p.title.charAt(0).toUpperCase() + p.title.slice(1);
+      const parent = all().find(x => !x.done && isMain(x) && x.title.toLowerCase() === n.course.toLowerCase());
+      const z = mk({ title:parent ? parent.title : n.course, sub, area:parent ? parent.area : (n.area || "uni"), kind:"task", date:p.date || "", time:p.time || "", lead:0, tip:"from notes" });
+      all().push(z); n.sent[key] = z.id; });
+  }
+  function openLog(filter = "") { LG.on = true; LG.filter = filter; LG.note = null; renderLog(); lgEl.classList.add("on"); lgIn.scrollTop = 0; }
+  function closeLog() { saveNote(); LG.on = false; LG.note = null; lgEl.classList.remove("on"); refresh(); }
+  function newNote(course) {
+    const c = course || LG.filter || (subjects()[0] || {}).t || "Notes", now = new Date();
+    const n = { id:uid(), course:c, area:(subjects().find(x => x.t === c) || {}).area || "uni", day:TODAY, time:String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0"), title:"", body:"", sent:{}, u:0 };
+    notes().push(n); LG.note = n.id; LG.on = true; lgEl.classList.add("on"); renderLog(); const t = lgIn.querySelector(".ne-body"); if (t) t.focus();
+  }
+  function saveNote() { const n = LG.note && notes().find(z => z.id === LG.note); if (!n) return;
+    if (!n.title.trim() && !n.body.trim()) { state.__notes = notes().filter(z => z !== n); save(); return; }
+    syncTodos(n); save(); }
+  function renderLog() {
+    if (LG.note) return renderEntry();
+    const subs = subjects(), list = notes().filter(n => !LG.filter || n.course === LG.filter).slice().sort((a, b) => (b.day + b.time).localeCompare(a.day + a.time));
+    let html = "", day = "";
+    list.forEach(n => { if (n.day !== day) { day = n.day; html += `<div class="lg-day"><b>Sol ${sol(day)}</b>${n.day === TODAY ? "Today" : fmt(day)}</div>`; }
+      const ex = (n.body || "").split("\n").filter(l => l.trim() && !TODO_RE.test(l)).join(" ").slice(0, 120), sent = Object.keys(n.sent || {}).length;
+      html += `<button type="button" class="lg-e" data-lg="open" data-id="${n.id}" style="--c:${subCol(n.course)}"><span class="node"></span>
+        <span class="lg-top">${esc(n.course)}<i>${n.time}</i></span><span class="t">${esc(n.title || ex.slice(0, 40) || "Untitled entry")}</span>${ex && n.title ? `<span class="ex">${esc(ex)}</span>` : ""}
+        ${sent ? `<span class="sent">${sent} sent to the moon</span>` : ""}</button>`; });
+    lgIn.innerHTML = `<div class="lg-bar"><button type="button" class="mv-ic x" data-lg="close" aria-label="Close">×</button></div>
+      <h1 class="lg-h">Log</h1><p class="lg-sub">Sol ${sol(TODAY)}, ${notes().length} entr${notes().length === 1 ? "y" : "ies"}</p>
+      ${subs.length ? `<div class="lg-chips"><button type="button" class="pill ${LG.filter ? "" : "sel"}" data-lg="filter" data-c="">All</button>${subs.map(c => `<button type="button" class="pill ${LG.filter === c.t ? "sel" : ""}" data-lg="filter" data-c="${esc(c.t)}"><i class="dot" style="background:${subCol(c.t)}"></i>${esc(c.t)}</button>`).join("")}</div>` : ""}
+      <div class="lg-track">${html || `<p class="lg-empty">No entries${LG.filter ? " for " + esc(LG.filter) : ""} yet. Start one in class.</p>`}</div>
+      <button type="button" class="lg-new" data-lg="new"><span>+</span>New entry</button>`;
+  }
+  function renderEntry() {
+    const n = notes().find(z => z.id === LG.note); if (!n) { LG.note = null; return renderLog(); }
+    const subs = subjects(); if (!subs.some(c => c.t === n.course)) subs.unshift({ t:n.course, area:n.area });
+    const sent = Object.values(n.sent || {}).map(byId).filter(Boolean);
+    lgIn.innerHTML = `<div class="lg-bar"><button type="button" class="lg-back" data-lg="back">‹ Log</button><span class="lg-saved" id="lg-saved">Saved</span></div>
+      <div class="lg-chips ne-subs">${subs.map(c => `<button type="button" class="pill ${n.course === c.t ? "sel" : ""}" data-lg="course" data-c="${esc(c.t)}"><i class="dot" style="background:${subCol(c.t)}"></i>${esc(c.t)}</button>`).join("")}<button type="button" class="pill" data-lg="addsub" aria-label="Other subject">+</button></div>
+      <input type="text" class="ne-title" data-nf="title" value="${esc(n.title)}" placeholder="Entry title" aria-label="Entry title" enterkeyhint="next">
+      <p class="ne-meta">Sol ${sol(n.day)}, ${fmt(n.day)}, ${n.time}</p>
+      <textarea class="ne-body" data-nf="body" placeholder="What happened? Start a line with todo to send it to the moon." aria-label="Entry">${esc(n.body)}</textarea>
+      ${sent.length ? `<div class="ne-sent"><p>Sent to ${esc(n.course)}</p>${sent.map(z => `<div class="vrow ${z.done ? "ok" : ""}"><button type="button" class="ck" data-lg="tick" data-id="${z.id}" aria-label="Tick off"></button><span class="n">${esc(z.sub)}</span><span class="d">${z.date ? fmt(z.date) : ""}</span></div>`).join("")}</div>` : ""}
+      <button type="button" class="ne-del" data-lg="del">${LG.sure ? "Delete this entry?" : "Delete entry"}</button>`;
+    const t = lgIn.querySelector(".ne-body"); t.style.height = "auto"; t.style.height = Math.max(220, t.scrollHeight) + "px";
+  }
+  lgIn.addEventListener("click", e => {
+    const el = e.target.closest("[data-lg]"); if (!el) return; const a = el.dataset.lg, n = LG.note && notes().find(z => z.id === LG.note);
+    if (a === "close") return closeLog();
+    if (a === "filter") { LG.filter = el.dataset.c; return renderLog(); }
+    if (a === "new") return newNote();
+    if (a === "open") { LG.note = el.dataset.id; LG.sure = false; renderLog(); lgIn.scrollTop = 0; return; }
+    if (a === "back") { saveNote(); LG.note = null; renderLog(); return; }
+    if (!n) return;
+    if (a === "course") { n.course = el.dataset.c; n.area = (subjects().find(c => c.t === n.course) || {}).area || "uni"; save(true); return renderEntry(); }
+    if (a === "addsub") { el.outerHTML = `<input type="text" class="pill-in" data-nf="course" placeholder="Subject" aria-label="New subject" enterkeyhint="done">`; const i = lgIn.querySelector(".pill-in"); i.focus(); return; }
+    if (a === "tick") { const z = byId(el.dataset.id); if (z) { z.done = !z.done; z.doneAt = z.done ? TODAY : ""; save(); renderEntry(); } return; }
+    if (a === "del") { if (!LG.sure) { LG.sure = true; return renderEntry(); } LG.sure = false; state.__notes = notes().filter(z => z !== n); LG.note = null; save(); renderLog(); toast("Entry deleted", [["Undo", () => { notes().push(n); save(); if (LG.on) renderLog(); }]]); }
+  });
+  let noteT = 0;
+  lgIn.addEventListener("input", e => { const t = e.target, n = LG.note && notes().find(z => z.id === LG.note); if (!n || !t.dataset.nf || t.dataset.nf === "course") return;
+    n[t.dataset.nf] = t.value; if (t.dataset.nf === "body") { t.style.height = "auto"; t.style.height = Math.max(220, t.scrollHeight) + "px"; }
+    const sv = document.getElementById("lg-saved"); if (sv) sv.textContent = "Saving";
+    clearTimeout(noteT); noteT = setTimeout(() => { save(); const s2 = document.getElementById("lg-saved"); if (s2) s2.textContent = "Saved"; }, 500); });
+  lgIn.addEventListener("keydown", e => { const t = e.target;
+    if (e.key === "Enter" && t.dataset.nf === "title") { e.preventDefault(); lgIn.querySelector(".ne-body").focus(); }
+    if (e.key === "Enter" && t.dataset.nf === "course") { e.preventDefault(); t.blur(); }
+    if (e.key === "Enter" && t.dataset.nf === "body") { const n = notes().find(z => z.id === LG.note), line = t.value.slice(0, t.selectionStart).split("\n").pop();
+      if (n && TODO_RE.test(line)) setTimeout(() => { const before = Object.keys(n.sent || {}).length; syncTodos(n); save(); if (Object.keys(n.sent).length > before) { const pos = t.selectionStart; renderEntry(); const t2 = lgIn.querySelector(".ne-body"); t2.focus(); t2.setSelectionRange(pos, pos); toast(`Sent to ${esc(n.course)}`); } }, 0); } });
+  lgIn.addEventListener("focusout", e => { const t = e.target, n = LG.note && notes().find(z => z.id === LG.note); if (!n) return;
+    if (t.dataset.nf === "course") { const v = t.value.trim(); if (v) { n.course = v; n.area = "uni"; } save(true); renderEntry(); }
+    if (t.dataset.nf === "body") { const before = Object.keys(n.sent || {}).length; syncTodos(n); save(); if (Object.keys(n.sent).length > before) setTimeout(() => { if (LG.note === n.id && !lgIn.contains(document.activeElement)) renderEntry(); }, 200); } });
 
   function row(x) {
     const n = x.date ? days(x.date) : null, cls = x.done ? "" : x.date && x.date < TODAY ? "late" : x.date && days(actBy(x)) <= 0 ? "on" : "";
@@ -1690,6 +1866,8 @@
       case "menu": return openSheet({ kind:"menu" });
       case "close": return closeSheet();
       case "open": if (cur) { ov.classList.remove("on"); cur = null; } return openMoon(el.dataset.id);
+      case "log": return openLog();
+      case "find-note": { const id = el.dataset.id; addIn.value = ""; closeIntro(false); openLog(); LG.note = id; renderLog(); return; }
       case "sort": if (!introEl.classList.contains("off")) closeIntro(false);
       case "list": case "dates": case "week": case "progress": case "help":
         return cur ? (cur = { kind:act }, sheet.scrollTop = 0, renderSheet()) : openSheet({ kind:act });
@@ -1861,7 +2039,7 @@
     const inp = fx("f-in"), v = inp.value.trim(), m = fMain(); if (!v || !m) return;
     all().push(mk({ title:m.title, sub:v.charAt(0).toUpperCase() + v.slice(1), area:m.area, kind:"task", lead:0 })); save(); persistLive(); renderFocus(); fx("f-in").focus(); });
   fx("f-x").addEventListener("click", () => { if (!F || F.phase === "sum") closeFocus(); else finish(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (MV) closeMoon(); else if (focusOn) fx("f-x").click(); else if (cur) closeSheet(); else if (!introEl.classList.contains("off")) closeIntro(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (LG.on) { if (LG.note) { saveNote(); LG.note = null; renderLog(); } else closeLog(); } else if (MV) closeMoon(); else if (focusOn) fx("f-x").click(); else if (cur) closeSheet(); else if (!introEl.classList.contains("off")) closeIntro(); } });
   function resumeFocus() {
     const L = state.__live; if (!L || !byId(L.item) || !L.phase) { delete state.__live; return; }
     F = L; focusOn = true; const m = fMain(); if (m) openMoon(m.id);
@@ -2006,7 +2184,7 @@
     const r = await fetch(url, { method, cache:"no-store", headers:{ Authorization:`Bearer ${cfg.token}`, Accept:"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28" }, body:body ? JSON.stringify(body) : undefined });
     return r;
   }
-  function payload(st) { return { v:1, items:st.__items, deleted:st.__deleted, sessions:st.__sessions }; }
+  function payload(st) { return { v:1, items:st.__items, deleted:st.__deleted, sessions:st.__sessions, notes:st.__notes || [] }; }
   function merge(a, b) {
     const del = { ...(a.deleted || {}) };
     Object.entries(b.deleted || {}).forEach(([id, t]) => { del[id] = Math.max(del[id] || 0, t); });
@@ -2014,8 +2192,10 @@
     [...(a.items || []), ...(b.items || [])].forEach(x => { const o = map.get(x.id); if (!o || (+x.u || 0) > (+o.u || 0)) map.set(x.id, x); });
     const items = [...map.values()].filter(x => !(del[x.id] && del[x.id] >= (+x.u || 0)));
     const ss = new Map(); [...(a.sessions || []), ...(b.sessions || [])].forEach(x => ss.set(x.id, x));
+    const nm = new Map(); [...(a.notes || []), ...(b.notes || [])].forEach(x => { const o = nm.get(x.id); if (!o || (+x.u || 0) > (+o.u || 0)) nm.set(x.id, x); });
+    const notes = [...nm.values()].filter(x => !(del[x.id] && del[x.id] >= (+x.u || 0))).sort((x, y) => (x.day + x.time).localeCompare(y.day + y.time));
     const cutoff = Date.now() - 90 * 864e5; Object.keys(del).forEach(id => { if (del[id] < cutoff) delete del[id]; });
-    return { v:1, items:items.map(mk), deleted:del, sessions:[...ss.values()].sort((x, y) => (x.at || "").localeCompare(y.at || "")).slice(-400) };
+    return { v:1, items:items.map(mk), deleted:del, sessions:[...ss.values()].sort((x, y) => (x.at || "").localeCompare(y.at || "")).slice(-400), notes };
   }
   function pushSoon() { if (!cfg) return; clearTimeout(pushT); pushT = setTimeout(() => syncNow(false), 2500); }
   async function syncNow(manual) {
@@ -2029,9 +2209,9 @@
         if (r.status === 200) { const j = await r.json(); remoteSha = j.sha; remote = JSON.parse(b64d(j.content)); }
         else if (r.status === 404) { remoteSha = null; }
         else throw new Error(r.status === 401 ? "the key isn't valid any more" : r.status === 403 ? "the key can't access that repository" : `GitHub answered ${r.status}`);
-        const local = payload(state), merged = remote ? merge(local, remote) : merge(local, { items:[], deleted:{}, sessions:[] });
+        const local = payload(state), merged = remote ? merge(local, remote) : merge(local, { items:[], deleted:{}, sessions:[], notes:[] });
         const mergedText = JSON.stringify(merged), changedHere = JSON.stringify(payload(state)) !== mergedText;
-        if (changedHere) { state.__items = merged.items; state.__deleted = merged.deleted; state.__sessions = merged.sessions; resetSnap(); save(true); refresh(); if (cur) renderSheet(); }
+        if (changedHere) { state.__items = merged.items; state.__deleted = merged.deleted; state.__sessions = merged.sessions; state.__notes = merged.notes; resetSnap(); if (LG.on) renderLog(); save(true); refresh(); if (cur) renderSheet(); }
         if (remote && JSON.stringify(remote) === mergedText) break;
         const put = await gh("PUT", { message:`Orb sync ${new Date().toISOString().slice(0, 16).replace("T", " ")}`, content:b64e(JSON.stringify(merged, null, 1)), ...(remoteSha ? { sha:remoteSha } : {}) });
         if (put.status === 200 || put.status === 201) { remoteSha = (await put.json()).content.sha; break; }
@@ -2069,7 +2249,7 @@
       const status = syncState.ok === false ? `Not syncing: ${esc(syncState.msg)}` : t ? `Synced ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}` : "";
       return `<div class="sh-top"><h2>Sync</h2>${closeBtn}</div>
         <div class="block"><input type="text" id="s-link" class="linkbox" readonly value="${esc(personalLink())}" aria-label="Personal link"></div>
-        <div class="row3"><button type="button" class="bigbtn dark" data-act="copy-link">Copy link</button><button type="button" class="bigbtn" data-act="sync-now">Sync now</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div>
+        <div class="row3"><button type="button" class="bigbtn dark" data-act="copy-link">Copy link</button><button type="button" class="bigbtn" data-act="sync-now">Sync now</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div><p class="say" style="text-align:center;font-size:12px;opacity:.5;margin-top:14px">Version 26</p>
         <p class="tipline">${status}</p>
         <button type="button" class="linkbtn" data-act="forget">Forget this device</button>`;
     }
@@ -2080,7 +2260,7 @@
       <div class="block" style="margin-top:32px"><input type="text" name="gh-owner" placeholder="GitHub username" autocapitalize="off" autocomplete="off" aria-label="GitHub username">
         <input type="text" name="gh-repo" value="orb-data" autocapitalize="off" autocomplete="off" aria-label="Private repository" style="margin-top:8px">
         <input type="password" name="gh-token" placeholder="Token" autocomplete="off" aria-label="Token" style="display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:16px;min-height:48px">
-        <button type="button" class="bigbtn" style="width:100%;margin-top:10px" data-act="sync-connect">Connect</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div>`;
+        <button type="button" class="bigbtn" style="width:100%;margin-top:10px" data-act="sync-connect">Connect</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div><p class="say" style="text-align:center;font-size:12px;opacity:.5;margin-top:14px">Version 26</p>`;
   }
   addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(false); });
   addEventListener("online", () => syncNow(false));
