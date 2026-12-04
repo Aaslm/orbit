@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#12352A">
-<meta name="orb-version" content="v26">
+<meta name="orb-version" content="v33">
 <meta name="application-name" content="Orb">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Orb</title>
@@ -291,7 +291,7 @@
   .mv-ic.x { font-size:30px; color:var(--paper); }
   .mv-sp { flex:none; cursor:pointer; }
   .mv-head { text-align:center; }
-  input.mv-t[type=text] { width:100%; border:0; background:none; padding:0; text-align:center; color:var(--paper); font:inherit; font-stretch:70%; font-weight:800; font-size:clamp(36px, 10vw, 52px); line-height:1.05; border-radius:0; }
+  textarea.mv-t, input.mv-t[type=text] { min-height:0; resize:none; overflow:hidden; display:block; width:100%; border:0; background:none; padding:0; text-align:center; color:var(--paper); font:inherit; font-stretch:70%; font-weight:800; font-size:clamp(36px, 10vw, 52px); line-height:1.05; border-radius:0; }
   input.mv-t[type=text]:focus { outline:none; box-shadow:0 2px 0 rgba(228,242,232,.6); }
   .mv-meta { display:flex; justify-content:center; flex-wrap:wrap; gap:2px 12px; margin-top:6px; font-size:15.5px; color:rgba(228,242,232,.68); }
   .mv-meta .in { color:rgba(228,242,232,.68); } .mv-meta.now .in { color:#9AA8FF; } .mv-meta.late .in { color:#FF8A7E; }
@@ -313,8 +313,8 @@
   .mv .ck { width:22px; height:22px; flex:none; border-radius:6px; padding:0; background:none; box-shadow:inset 0 0 0 1.8px var(--paper); position:relative; }
   .mv .vrow.ok .ck { background:var(--paper); box-shadow:none; }
   .mv .vrow.ok .ck::after { content:""; position:absolute; left:7.5px; top:3.5px; width:6px; height:11px; border:solid var(--pine); border-width:0 2.2px 2.2px 0; transform:rotate(45deg); }
-  input.vt[type=text] { flex:1; min-width:0; border:0; background:none; padding:8px 0; font:inherit; font-size:16px; font-weight:600; color:var(--paper); border-radius:0; }
-  input.vt[type=text]:focus { outline:none; box-shadow:0 1.5px 0 rgba(228,242,232,.6); }
+  textarea.vt, input.vt[type=text] { min-height:0; resize:none; overflow:hidden; line-height:1.3; display:block; flex:1; min-width:0; border:0; background:none; padding:8px 0; font:inherit; font-size:16px; font-weight:600; color:var(--paper); border-radius:0; }
+  textarea.vt:focus, input.vt[type=text]:focus { outline:none; box-shadow:0 1.5px 0 rgba(228,242,232,.6); }
   .vrow.ok input.vt { text-decoration:line-through; opacity:.45; }
   .vd { position:relative; flex:none; font-size:13.5px; color:rgba(228,242,232,.6); font-stretch:85%; font-weight:600; font-style:italic; display:grid; place-items:center; min-width:30px; height:36px; }
   .vd svg { color:rgba(228,242,232,.35); } .vd.late { color:#FF8A7E; }
@@ -403,6 +403,32 @@
   .ne-del { display:block; margin:28px 0 0; color:#FF8A7E; font-size:14px; font-weight:600; }
   .fromlog { flex:none; font-size:11px; font-weight:700; color:#9AA8FF; padding:2px 6px; border-radius:6px; background:rgba(154,168,255,.12); }
   .lgdot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .i-lbl { margin:22px 0 2px; font-size:12.5px; font-weight:700; color:var(--pine2); }
+  .intro .preview { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:14.5px; }
+  .intro .preview .pv-do { color:var(--pine); font-weight:600; } .intro .preview b { font-weight:750; }
+  .intro .x-btn { min-width:44px; min-height:44px; display:grid; place-items:center; margin-right:-10px; font-size:24px; }
+  .intro .f-row { min-height:52px; } .intro .f-row .n, .intro .i-row .n { font-size:15.5px; }
+  #add-in::placeholder { color:rgba(228,242,232,.28); }
+  @media (min-width:900px) { .intro .i-q { font-size:64px; } #add-in { font-size:24px; } .intro .f-row .n, .intro .i-row .n { font-size:16.5px; } }
+  .mv .tok.dim { color:rgba(228,242,232,.6); font-weight:500; }
+  .mv-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; justify-content:safe center; margin-left:calc(-1 * var(--gx)); margin-right:calc(-1 * var(--gx)); padding:0 var(--gx); }
+  .mv-row::-webkit-scrollbar { display:none; } .mv-row .pill { flex:none; }
+  .mv .ck::before { content:""; position:absolute; inset:-11px; }
+  .mv .vrow { align-items:flex-start; padding:11px 0; } .mv .vrow .ck { margin-top:1px; } .mv .vrow .vd, .mv .vrow .vx { margin-top:-6px; } .mv .vrow .fromlog { margin-top:3px; }
+  .mv textarea.vt { padding:0; }
+  .card .do { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .mv-sibs { display:flex; justify-content:center; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+  .mv-sibs .sb-l { width:100%; display:flex; justify-content:center; align-items:center; gap:7px; font-size:12.5px; font-weight:650; color:rgba(228,242,232,.6); }
+  .sib { display:inline-flex; align-items:center; gap:8px; height:36px; line-height:1; padding:0 14px; border-radius:18px; border:1.5px solid rgba(228,242,232,.28); color:#E4F2E8; font-size:14px; font-weight:650; }
+  .sib small { font-size:12.5px; font-weight:500; color:rgba(228,242,232,.6); }
+  .sib:hover { border-color:#E4F2E8; }
+  .top-r { gap:4px; } .menu-btn.icon { min-width:44px; min-height:44px; display:grid; place-items:center; padding:0; }
+  .tabs { gap:4px; } .tabs > * { min-height:44px; padding:0 8px !important; display:inline-flex; align-items:center; }
+  .top { padding-left:10px; padding-right:6px; }
+  @media (max-width:360px) { .tabs > * { padding:0 5px !important; font-size:15px; } .top-r { gap:0; } .menu-btn.icon { min-width:40px; } }
+  @media (orientation:landscape) and (max-height:560px) { .mv-foot { position:static; background:none; } }
+  .mv :focus-visible, .lg :focus-visible { outline:2px solid #E4F2E8; outline-offset:3px; }
+  .pv-bad { color:#FF7A6B; }
 </style>
 </head>
 <body>
@@ -429,11 +455,11 @@
       <input id="add-in" type="text" placeholder="" enterkeyhint="enter" aria-label="What's coming up?">
       <button type="submit" aria-label="Add">+</button>
     </form>
-    <p class="preview" id="preview" hidden></p>
-    <div class="i-find" id="i-find"></div>
+    <p class="preview" id="preview" hidden aria-live="polite"></p>
+    <div class="i-find" id="i-find" aria-live="polite"></div>
     <button type="button" class="linkbtn i-sort" id="i-sort" data-act="sort" hidden></button>
     <div class="examples" id="examples"></div>
-    <div class="i-list" id="i-list"></div>
+    <div class="i-list" id="i-list" aria-live="polite"></div>
   </div>
 </section>
 
@@ -504,7 +530,7 @@
   }
   function mk(b) { const k = KINDS[b.kind] ? b.kind : "task";
     return { id:b.id || uid(), title:b.title || "Untitled", sub:b.sub || "", area:b.area || KINDS[k].area || "life", kind:k, date:b.date || "", time:b.time || "",
-      lead:b.lead != null ? +b.lead : KINDS[k].lead, note:b.note || "", tip:b.tip || "", done:!!b.done, doneAt:b.doneAt || "", snooze:b.snooze || "", todo:Array.isArray(b.todo) ? b.todo : [], every:b.every || "", loose:!!b.loose, u:+b.u || 0 }; }
+      lead:b.lead != null ? +b.lead : KINDS[k].lead, note:b.note || "", tip:b.tip || "", done:!!b.done, doneAt:b.doneAt || "", snooze:b.snooze || "", todo:Array.isArray(b.todo) ? b.todo : [], every:b.every || "", loose:!!b.loose, parent:b.parent || "", u:+b.u || 0 }; }
   const isLoose = x => x.loose && !x.date && !x.done;
   const URL_RE = /https?:\/\/[^\s<>"]+/gi;
   const EVERY = [["week", /\b(weekly|every week|each week|wöchentlich|jede woche)\b/i], ["month", /\b(monthly|every month|each month|monatlich|jeden monat)\b/i],
@@ -559,9 +585,11 @@
     state.__items.concat(state.__notes || []).forEach(x => { seen.add(x.id); const b = body(x); if (snap.get(x.id) !== b) { x.u = now; snap.set(x.id, b); } });
     snap.forEach((_, id) => { if (!seen.has(id)) { state.__deleted[id] = now; snap.delete(id); } });
   }
+  var saveWarned = false;
   function save(local) {
-    stamp();
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    stamp(); if (typeof COLC !== "undefined") COLC.clear();
+    try { localStorage.setItem(KEY, JSON.stringify(state)); saveWarned = false; }
+    catch (e) { if (!saveWarned && typeof toast === "function") { saveWarned = true; setTimeout(() => toast(cfg ? "Phone storage is full. Changes go to sync only" : "Phone storage is full. Changes may not stay. Free some space or set up Sync"), 0); } }
     clearTimeout(saveT); saveT = setTimeout(mirror, 400);
     if (!local) pushSoon();
   }
@@ -602,9 +630,15 @@
   try { tab = localStorage.getItem(KEY + "-tab") || "all"; } catch (e) {}
   function inTab(x) { return tab === "all" || x.area === tab; }
   const isMain = p => p.kind !== "task" || !p.sub;
-  function parentOf(z) { if (!z || z.kind !== "task" || !z.sub) return null; return all().find(p => p !== z && !p.done && isMain(p) && p.title === z.title && p.area === z.area) || null; }
-  function stepsOf(x, today = false) { return all().filter(z => z !== x && z.kind === "task" && z.sub && z.title === x.title && z.area === x.area && (!z.done || (today && z.doneAt === TODAY)))
+  function parentOf(z) { if (!z || z.kind !== "task" || !z.sub) return null;
+    if (z.parent) { const p = byId(z.parent); if (p && !p.done && p !== z) return p; }
+    const c = all().filter(p => p !== z && !p.done && isMain(p) && p.title === z.title && p.area === z.area);   // older steps: the nearest deadline of that subject
+    return c.sort((a, b) => (a.date || "9").localeCompare(b.date || "9"))[0] || null; }
+  function stepsOf(x, today = false) { return all().filter(z => z !== x && z.kind === "task" && z.sub && (!z.done || (today && z.doneAt === TODAY)) &&
+      (z.parent ? z.parent === x.id : (z.title === x.title && z.area === x.area && (z.done ? true : parentOf(z) === x))))
     .sort((a, b) => (a.done - b.done) || (a.date || "9").localeCompare(b.date || "9")); }
+  const siblingsOf = x => x ? all().filter(z => z !== x && !z.done && isMain(z) && z.kind !== "task" && z.title.toLowerCase() === x.title.toLowerCase() && z.area === x.area)
+    .sort((a, b) => (a.date || "9").localeCompare(b.date || "9")) : [];
   function queue() {
     return all().filter(x => !x.done && inTab(x) && x.date && !(x.snooze && x.snooze > TODAY))
       .sort((a, b) => actBy(a).localeCompare(actBy(b)) || a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || ""));
@@ -624,7 +658,7 @@
     const low = raw.toLowerCase(), out = {};
     const take = (re, fn, key) => {
       if (out[key]) return; const m = raw.match(re); if (!m) return;
-      const v = fn(m); if (!v) return;
+      const v = fn(m); if (!v) { if (key === "date" && !out.bad) out.bad = m[0].trim(); return; }
       out[key] = key === "date" ? iso(v) : v;
       title = title.replace(m[0], " ");
     };
@@ -647,6 +681,7 @@
     take(/\b(1[0-2]|0?[1-9])\s*(am|pm)\b/i, m => { let h = +m[1] % 12; if (/pm/i.test(m[2])) h += 12; return `${String(h).padStart(2, "0")}:00`; }, "time");
     take(/\b(?:at|um)\s+([01]?\d|2[0-3])(?:\s*(?:uhr|h))?\b/i, m => `${m[1].padStart(2, "0")}:00`, "time");
     take(/\b([01]?\d|2[0-3])\s*uhr\b/i, m => `${m[1].padStart(2, "0")}:00`, "time");
+    take(/(?<!\bin\s)(?<!\bfor\s)\b(0\d|1\d|2[0-3])h([0-5]\d)?\b/i, m => `${m[1]}:${m[2] || "00"}`, "time");
     // kind
     const has = re => re.test(low);
     out.kind = has(/\b(reply|antworten|answer|respond)\b/) ? "mail"
@@ -859,6 +894,16 @@
       g.restore();
     });
     drawPlanet();
+    const fam = new Map(); moons.forEach(m => { if (m.vis > .2 && m.it.kind !== "task") { const k = m.it.area + "|" + m.it.title.toLowerCase(); (fam.get(k) || fam.set(k, []).get(k)).push(m); } });
+    fam.forEach(ms => { if (ms.length < 2) return; ms.sort((a, b) => (a.n == null ? 1e4 : a.n) - (b.n == null ? 1e4 : b.n));
+      const hot = ms.some(m => m === hover || m.it.id === target), c = subCol(ms[0].it.title);
+      g.save(); g.strokeStyle = c; g.globalAlpha = hot ? .85 : .45; g.lineWidth = hot ? 1.8 : 1.3; g.setLineDash([2, 4]); g.lineDashOffset = reduce ? 0 : -t * 6;
+      for (let i = 1; i < ms.length; i++) { const a = ms[i - 1], b = ms[i], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, k = .18;
+        const qx = mx + (CX - mx) * k, qy = my + (CY - my) * k;   // bow slightly toward the planet
+        g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo(qx, qy, b.x, b.y); g.stroke(); }
+      g.setLineDash([]); g.globalAlpha = hot ? .95 : .7; g.fillStyle = c;
+      ms.forEach(m => { g.beginPath(); g.arc(m.x + m.size * .72, m.y - m.size * .72, 2.6, 0, 7); g.fill(); });
+      g.restore(); });
     moons.slice().sort((a, b) => (a === hover) - (b === hover)).forEach(m => drawMoon(m));
     drawLabels();
     drawFlyers(dt);
@@ -893,11 +938,11 @@
 
   // life moons: a plane, a train, a clock tower for stays, a flexed arm for fitness, a heart for people you love
   const ICON_RE = [
-    ["heart", /\b(mom|mum|mama|mami|ammi|mother|dad|papa|abbu|father|parents?|eltern|brother|bro|bhai|sister|sis|family|familie|birthday|bday|geburtstag|anniversary|girlfriend|boyfriend|wife|husband|partner|love|grandma|grandpa|nana|nani|dadi|wedding|hochzeit|friends?)\b/],
-    ["plane", /\b(flight|flug|fliegen|plane|airport|flughafen|boarding|gate|lufthansa|ryanair|easyjet|eurowings|condor|emirates|qatar|turkish|etihad|fly|layover)\b/],
-    ["train", /\b(train|zug|db|bahn|ice|s-bahn|u-bahn|regio|flixtrain|railjet|bahncard|bus|flixbus)\b/],
-    ["tower", /\b(hotel|airbnb|booking|hostel|check-?in|checkout|unterkunft|stay|apartment rental|motel)\b/],
-    ["arm", /\b(gym|fitness|workout|training|sport|run|running|laufen|joggen|yoga|swim|schwimmen|football|fu(ss|ß)ball|boxing|climb|bouldern|cycling|marathon|lift|push ?day|pull ?day|leg ?day|muscle)\b/]];
+    ["plane", /\b(flights?|flug|fliegen|plane|airport|flughafen|boarding pass|lufthansa|ryanair|easyjet|eurowings|condor|emirates|qatar|turkish|etihad|wizz ?air|wizz|indigo|air india|fly|layover|baggage)\b/],
+    ["train", /\b(trains?|zug|db|bahn|ice|s-bahn|u-bahn|regio|flixtrain|railjet|bahncard|deutschlandticket|bus|flixbus|tram)\b/],
+    ["tower", /\b(hotels?|airbnb|booking\.com|hostel|hotel check-?in|checkout|unterkunft|motel|resort)\b/],
+    ["arm", /\b(gym|fitness|workout|training|sport|morning run|go for a run|\d+ ?k run|running|laufen|joggen|jogging|yoga|pilates|swim|swimming|schwimmen|football|fu(ss|ß)ball|boxing|climbing|climb|bouldern|cycling|bike ride|marathon|tennis|padel|badminton|squash|hike|hiking|wandern|crossfit|weights|lifting|push ?day|pull ?day|leg ?day|muscle)\b/],
+    ["heart", /\b(mom|mum|mama|mami|ammi|mother|dad|papa|abbu|father|parents?|eltern|brother|bro|bhai|sister|sis|family|familie|birthday|bday|geburtstag|anniversary|girlfriend|boyfriend|wife|husband|love|grandma|grandpa|nana|nani|dadi|wedding|hochzeit|friends?|date night|valentine)\b/]];
   function lifeIcon(x) { if (x.area !== "life") return null; const t = `${x.title} ${x.sub} ${x.note}`.toLowerCase(); const f = ICON_RE.find(([, re]) => re.test(t)); return f ? f[0] : null; }
   function drawIcon(m, kind, s, edge, still) {
     const { x, y } = m, u = s * .78, a = m.ang || 0;
@@ -931,12 +976,16 @@
       g.strokeStyle = PINE; g.lineWidth = 1.1; g.beginPath(); g.moveTo(0, -.72 * u); g.lineTo(0, -1.0 * u); g.moveTo(0, -.72 * u); g.lineTo(.2 * u, -.62 * u); g.stroke();
       g.fillStyle = "rgba(18,53,42,.55)"; [-.85, -.35, .15, .65].forEach(wx => g.fillRect(wx * u, .55 * u, .22 * u, .5 * u));
     } else if (kind === "arm") {
-      g.beginPath();
-      g.moveTo(-1.65 * u, 1.05 * u); g.quadraticCurveTo(-1.75 * u, .2 * u, -1.0 * u, .02 * u); g.quadraticCurveTo(-.35 * u, -.95 * u, .32 * u, -.38 * u);
-      g.lineTo(.5 * u, -.95 * u); g.lineTo(.32 * u, -1.5 * u); g.quadraticCurveTo(.68 * u, -2.0 * u, 1.2 * u, -1.65 * u); g.quadraticCurveTo(1.55 * u, -1.25 * u, 1.18 * u, -.9 * u);
-      g.lineTo(1.28 * u, .42 * u); g.quadraticCurveTo(1.22 * u, 1.08 * u, .42 * u, 1.08 * u); g.closePath();
+      const v = u * 1.12, C = (a, b, c, d, e, f) => g.bezierCurveTo(a * v, b * v, c * v, d * v, e * v, f * v), L = (a, b) => g.lineTo(a * v, b * v);
+      g.translate(0, .45 * v);
+      g.beginPath(); g.moveTo(-1.85 * v, .5 * v);
+      L(.55, .6); C(1.05, .62, 1.35, .3, 1.28, -.1); L(1.0, -1.2);
+      C(1.2, -1.62, .98, -2.12, .48, -2.16); C(.02, -2.18, -.25, -1.85, -.12, -1.5); L(.22, -.55);
+      C(.0, -1.25, -.95, -1.3, -1.3, -.6); C(-1.5, -.3, -1.85, -.3, -1.85, -.15); g.closePath();
       g.fill(); g.shadowBlur = 0; g.stroke();
-      g.strokeStyle = "rgba(18,53,42,.45)"; g.lineWidth = 1.1; g.beginPath(); g.moveTo(-.85 * u, .45 * u); g.quadraticCurveTo(-.3 * u, .1 * u, .2 * u, .45 * u); g.stroke();
+      g.strokeStyle = "rgba(18,53,42,.5)"; g.lineWidth = 1.1;
+      g.beginPath(); g.moveTo(-.95 * v, -.1 * v); g.quadraticCurveTo(-.45 * v, -.45 * v, .02 * v, -.15 * v); g.stroke();
+      g.beginPath(); g.moveTo(.05 * v, -1.62 * v); g.quadraticCurveTo(.5 * v, -1.45 * v, .95 * v, -1.62 * v); g.stroke();
     } else if (kind === "heart") {
       const hg = g.createRadialGradient(-u * .5, -u * .6, u * .1, 0, 0, u * 1.8); hg.addColorStop(0, "#FF8F8F"); hg.addColorStop(.6, "#E5323C"); hg.addColorStop(1, "#A8121E");
       g.fillStyle = hg; const k = 1 + (reduce || still ? 0 : Math.sin(performance.now() / 260) * .05); g.scale(k, k);
@@ -963,14 +1012,16 @@
     const s = m.size * m.s, { x, y } = m, isT = m.it.id === target, life = m.it.area === "life";
     const col = m.late ? RED : m.act ? BLUE : PINE, edge = m.late ? SKYRED : m.act ? SKYBLUE : "rgba(228,242,232,.85)";
     const ic = m.set && lifeIcon(m.it);
-    if (ic) { if (m.it.id === target) { g.save(); g.strokeStyle = SKYBLUE; g.lineWidth = 1.5; g.setLineDash([3, 3]); g.beginPath(); g.arc(m.x, m.y, s * 1.85, 0, 7); g.stroke(); g.restore(); }
+    if (ic) { if (m.it.id === target && !m.late && !m.act) { g.save(); g.strokeStyle = SKYBLUE; g.lineWidth = 1.5; g.setLineDash([3, 3]); g.beginPath(); g.arc(m.x, m.y, s * 1.85, 0, 7); g.stroke(); g.restore(); }
       const st = m.late ? "l" : m.act ? "a" : "n", base = Math.max(4, Math.round(m.size)), sc = s / base;
       const c = sprite(`i|${ic}|${st}|${base}|${DPR}`, base, (px, py) => drawIcon({ x:px, y:py, ang:ic === "plane" ? -Math.PI : -Math.PI / 2, late:m.late, act:m.act }, ic, base, m.late || m.act ? edge : "rgba(18,53,42,.55)", true));
       let rot = 0, flip = false;
       if (ic === "plane") rot = (m.ang || 0) + Math.PI;
       if (ic === "train") { const r = (m.ang || 0) + Math.PI / 2; if (Math.cos(r) < 0) { rot = r + Math.PI; flip = true; } else rot = r; }
       const beat = ic === "heart" && !reduce ? 1 + Math.sin(performance.now() / 260) * .05 : 1;
-      g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4); blit(c, m.x, m.y, sc * beat, rot, flip); g.restore(); return; }
+      g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4); blit(c, m.x, m.y, sc * beat, rot, flip);
+      if (m.late || m.act) { g.strokeStyle = edge; g.lineWidth = 1.5; g.setLineDash([3, 3]); g.beginPath(); g.arc(m.x, m.y, s * 1.75, 0, 7); g.stroke(); g.setLineDash([]); }
+      g.restore(); return; }
     g.save(); g.globalAlpha = Math.min(1, m.vis * 1.4);
     const shape = r => { g.beginPath();
       if (life) { const k = r * 1.18; g.moveTo(x, y - k); g.lineTo(x + k, y); g.lineTo(x, y + k); g.lineTo(x - k, y); g.closePath(); }
@@ -1013,9 +1064,10 @@
     g.save(); g.textAlign = "center"; g.textBaseline = "alphabetic";
     order.forEach(m => {
       if (!named.has(m) || (drag && drag.moved && drag.m === m)) return;
-      const big = hover === m, s = m.size * m.s, col = m.late ? SKYRED : m.act ? SKYBLUE : LIGHT;
+      const big = hover === m, s = m.size * m.s * (m.set && lifeIcon(m.it) ? 1.8 : 1), col = m.late ? SKYRED : m.act ? SKYBLUE : LIGHT;
       const name = m.it.title.length > 18 ? m.it.title.slice(0, 16) + "…" : m.it.title;
-      const tag = m.n == null ? "no date" : short(m.n);
+      const sib = m.it.kind !== "task" && siblingsOf(m.it).length, what = sib ? (m.it.sub || KINDS[m.it.kind].label).toLowerCase().replace(/^(final|written|written final) /, "") : "";
+      const tag = (what ? what + ", " : "") + (m.n == null ? "no date" : short(m.n));
       font(650, (big ? 13 : 11.5) + fs); const nw = g.measureText(name).width + 6;
       font(600, (big ? 13 : 11.5) + fs, "condensed"); const tw = g.measureText(tag).width + 6;
       const w = Math.max(nw, tw), cx = v => Math.min(Math.max(v, w / 2 + 6), W - w / 2 - 6);
@@ -1241,13 +1293,14 @@
   }
   function previewText(v) {
     const r = interpret(v), when = (d, t) => d ? fmt(d) + (t ? " " + t : "") : "No date";
-    if (r.kind === "step") return `<span>Step for <b>${esc(r.item.title)}</b></span><span>${when(r.date, r.time)}</span>`;
-    if (r.kind === "move") return `<span>Moves <b>${esc(r.item.title)}</b></span><span>${when(r.date, r.time)}</span>`;
-    if (r.kind === "note") return `<span>Note for <b>${esc(r.item.title)}</b></span>`;
-    if (r.kind === "done") return `<span>Marks <b>${esc(r.item.title)}</b> done</span>`;
+    if (r.kind === "step") return `<span class="pv-do">Adds a step to <b>${esc(r.item.title)}</b></span><span>${when(r.date, r.time)}</span>`;
+    if (r.kind === "move") return `<span class="pv-do">Moves <b>${esc(r.item.title)}</b> to</span><span>${when(r.date, r.time)}</span>`;
+    if (r.kind === "note") return `<span class="pv-do">Adds a note to <b>${esc(r.item.title)}</b></span>`;
+    if (r.kind === "done") return `<span class="pv-do">Marks <b>${esc(r.item.title)}</b> done</span>`;
     const p = parseFull(r.text);
-    if (!p.date) return `<span>Loose</span>`;
-    return `<span>${when(p.date, p.time)}${p.every ? ", every " + p.every : ""}</span><span>${p.area === "uni" ? "Uni" : "Life"}</span>`;
+    if (!p.date && p.bad) return `<span class="pv-do">New</span><span class="pv-bad">${esc(p.bad)} isn't a real date</span>`;
+    if (!p.date) return `<span class="pv-do">New, no date yet</span><span>${p.area === "uni" ? "Uni" : "Life"}</span>`;
+    return `<span class="pv-do">New</span><span>${when(p.date, p.time)}${p.every ? ", every " + p.every : ""}</span><span>${p.area === "uni" ? "Uni" : "Life"}</span>`;
   }
   function updatePreview() {
     const v = pasted || addIn.value; exEl.hidden = true;
@@ -1262,9 +1315,9 @@
     if (words.length) hits = all().filter(x => { const hay = (x.title + " " + x.sub + " " + x.note).toLowerCase(); return words.every(w => hay.includes(w)); })
       .sort((a, b) => (a.done - b.done) || (a.date || "9").localeCompare(b.date || "9")).slice(0, 5);
     const nh = words.length ? notes().filter(n => { const hay = (n.course + " " + n.title + " " + n.body).toLowerCase(); return words.every(w => hay.includes(w)); }).slice(-3).reverse() : [];
-    findEl.innerHTML = nh.map(n => `<button type="button" class="f-row" data-act="find-note" data-id="${n.id}"><span class="lgdot" style="background:${subCol(n.course)}"></span><span class="n">${esc(n.title || n.course)}<small>Log, ${esc(n.course)}, ${fmt(n.day)}</small></span></button>`).join("") + hits.map(x => `<button type="button" class="f-row ${x.done ? "done" : ""}" data-act="find-open" data-id="${x.id}">${glyph(x)}<span class="n">${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span><span class="d">${x.done ? "✓" : x.date ? fmt(x.date) : ""}</span></button>`).join("");
+    findEl.innerHTML = (nh.length || hits.length ? `<p class="i-lbl">Already in Orb</p>` : "") + nh.map(n => `<button type="button" class="f-row" data-act="find-note" data-id="${n.id}"><span class="lgdot" style="background:${subCol(n.course)}"></span><span class="n">${esc(n.title || n.course)}<small>Log, ${esc(n.course)}, ${fmt(n.day)}</small></span></button>`).join("") + hits.map(x => `<button type="button" class="f-row ${x.done ? "done" : ""}" data-act="find-open" data-id="${x.id}">${glyph(x)}<span class="n">${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span><span class="d">${x.done ? "✓" : x.date ? fmt(x.date) : ""}</span></button>`).join("");
     const n = all().filter(isLoose).length;
-    sortBtn.hidden = !!v.trim() || !n; sortBtn.textContent = `Sort ${n} loose`;
+    sortBtn.hidden = true;
   }
   exEl.innerHTML = EXAMPLES.map(t => `<button type="button" data-ex="${esc(t)}">${esc(t)}</button>`).join("");
   exEl.addEventListener("mousedown", e => e.preventDefault());
@@ -1289,9 +1342,9 @@
       const p = parseFull(r.text); if (pasted) p.title = v === parseText(pasted).title ? p.title : v;
       const x = mk({ title:p.title, area:p.area, kind:p.kind, date:p.date, time:p.time, lead:p.lead, note:p.note || "", every:p.every, loose:!p.date && !pasted });
       all().push(x);
-      entry = { x, title:x.title, small:x.date ? fmt(x.date) + (x.time ? " " + x.time : "") + (x.every ? ", every " + x.every : "") : "Loose", undo:() => { state.__items = all().filter(z => z !== x); } };
+      entry = { x, title:x.title, small:x.date ? fmt(x.date) + (x.time ? " " + x.time : "") + (x.every ? ", every " + x.every : "") : "No date", undo:() => { state.__items = all().filter(z => z !== x); } };
     } else if (r.kind === "step") {
-      const it = r.item, x = mk({ title:it.title, sub:r.sub, area:it.area, kind:"task", date:r.date || "", time:r.time || "", lead:0 });
+      const it = r.item, x = mk({ title:it.title, sub:r.sub, area:it.area, kind:"task", date:r.date || "", time:r.time || "", lead:0, parent:it.id });
       all().push(x);
       entry = { x, title:`${it.title}, ${lc(r.sub)}`, small:r.date ? fmt(r.date) + (r.time ? " " + r.time : "") : "No date", undo:() => { state.__items = all().filter(z => z !== x); } };
     } else {
@@ -1306,10 +1359,12 @@
   }
   addForm.addEventListener("submit", e => { e.preventDefault(); addTyped(); addIn.focus(); });
   function renderAdded() {
-    iList.innerHTML = addedNow.map((e, i) => `<div class="i-row">${glyph(e.x)}<span class="n">${esc(e.title)}<small>${esc(e.small)}</small></span><button type="button" class="x-btn" data-act="i-undo" data-i="${i}" aria-label="Undo">×</button></div>`).join("");
+    iList.innerHTML = (addedNow.length ? `<p class="i-lbl">Added</p>` : "") + addedNow.map((e, i) => `<div class="i-row">${glyph(e.x)}<span class="n">${esc(e.title)}<small>${esc(e.small)}</small></span><button type="button" class="x-btn" data-act="i-undo" data-i="${i}" aria-label="Undo">×</button></div>`).join("");
   }
+  const HINTS = ["Exam BioBased 18.01", "Flight to Hyderabad 19.12", "Call mom sunday", "BioBased slides draft friday", "Gym tomorrow 7:30", "Rent monthly 1st"];
   function openIntro() {
     addedNow = []; renderAdded(); updatePreview();
+    addIn.placeholder = "e.g. " + HINTS[Math.floor(Math.random() * HINTS.length)];
     document.getElementById("i-orb").innerHTML = `${today.getDate()}<small>${MON[today.getMonth()]}</small>`;
     introEl.classList.remove("off"); introEl.inert = false;
     if (matchMedia("(pointer:fine)").matches) setTimeout(() => addIn.focus(), 60);
@@ -1417,7 +1472,7 @@
   function layoutScene() {
     const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
     if (mvc.width !== Math.round(w * d) || mvc.height !== Math.round(h * d)) { mvc.width = Math.round(w * d); mvc.height = Math.round(h * d); }
-    SC.w = w; SC.h = h; SC.R = Math.round(Math.max(70, Math.min(w * .25, h * .13, 130)));
+    SC.w = w; SC.h = h; SC.R = Math.round(Math.max(44, Math.min(w * .25, h * (h < 560 ? .15 : .13), 130)));
     const sp = mvIn.querySelector(".mv-sp"); if (sp) sp.style.height = (SC.R * 2 + 64) + "px";
     spot();
     if (!SC.stars || SC.stars.w !== w || SC.stars.h !== h) { SC.stars = { w, h, pts:Array.from({ length:Math.round(w * h / 9000) }, () => [Math.random() * w, Math.random() * h, .4 + Math.random() * 1.1, Math.random() * 6]) }; }
@@ -1500,6 +1555,9 @@
     const bg = G.createRadialGradient(cx - R * .36, cy - R * .42, R * .05, cx, cy, R * 1.02);
     bg.addColorStop(0, "#FFFFFF"); bg.addColorStop(.5, "#DCEBE0"); bg.addColorStop(1, "#8FB09C");
     G.fillStyle = bg; G.beginPath(); G.arc(cx, cy, R, 0, 7); G.fill();
+    const ic = lifeIcon(x);
+    if (ic) { const old = g; g = G; G.save(); G.globalAlpha = .2 * ge; G.beginPath(); G.arc(cx, cy, R * .98, 0, 7); G.clip();
+      try { drawIcon({ x:cx, y:cy + R * (ic === "tower" ? .12 : 0), ang:ic === "plane" ? -Math.PI : -Math.PI / 2, late:false, act:false }, ic, R * .34, "rgba(18,53,42,.7)", true); } finally { G.restore(); g = old; } }
     // craters = steps
     SC.craters.forEach(c => { c.x = cx + c.fx * R; c.y = cy + c.fy * R; c.r = c.fr * R; });
     if (full) SC.craters.forEach(c => {
@@ -1534,6 +1592,7 @@
     pen:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
     log:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h11a1.5 1.5 0 011.5 1.5v15A1.5 1.5 0 0117 21H6zM6 3v18M10 8h5M10 12h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     link:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' };
+  const fit = t => { if (!t.offsetWidth) return; t.style.height = "0px"; t.style.height = t.scrollHeight + "px"; };
   function renderMoon() {
     const x = MV && byId(MV.id); if (!x) { if (MV) closeMoon(); return; }
     const st = stepsOf(x, true), foc = inFocus();
@@ -1549,23 +1608,24 @@
         <button type="button" class="mv-ic x" data-mv="close" aria-label="Close">×</button></div>
       <div class="mv-sp" aria-hidden="true"></div>
       <div class="mv-head">
-        <input class="mv-t" type="text" data-mvf="title" value="${esc(x.title)}" aria-label="Title" enterkeyhint="done">
+        <textarea class="mv-t" rows="1" data-mvf="title" aria-label="Title" enterkeyhint="done" spellcheck="false">${esc(x.title)}</textarea>
         ${foc ? `<div class="mv-time"><span id="mv-time">${tt}</span>${F.note ? `<small>Paused while you were away</small>` : ""}</div>`
         : `<div class="mv-meta ${col}">${x.sub ? `<span>${esc(x.sub)}</span>` : ""}
             <label class="tok">${x.date ? fmt(x.date) : "Add date"}<input type="date" class="ghost" data-mvf="date" value="${esc(x.date)}" aria-label="Date"></label>
-            ${x.date ? `<label class="tok">${x.time || "time"}<input type="time" class="ghost" data-mvf="time" value="${esc(x.time)}" aria-label="Time"></label>` : ""}
-            ${when ? `<span class="in">${when}</span>` : ""}</div>
+            ${x.date ? `<label class="tok ${x.time ? "" : "dim"}">${x.time || "+ time"}<input type="time" class="ghost" data-mvf="time" value="${esc(x.time)}" aria-label="Time"></label>` : ""}
+            ${when ? `<span class="in">${when}</span>` : ""}<button type="button" class="tok dim" data-mv="area">${x.area === "uni" ? "Uni" : "Life"}</button></div>
+          ${(() => { const sb = siblingsOf(x); return sb.length ? `<div class="mv-sibs"><span class="sb-l"><i class="dot" style="background:${subCol(x.title)}"></i>Also in ${esc(x.title)}</span>${sb.map(z => `<button type="button" class="sib" data-mv="sib" data-id="${z.id}">${esc((z.sub || KINDS[z.kind].label).replace(/^(Final|Written|Written final) /, ""))}<small>${z.date ? fmt(z.date) : "no date"}</small></button>`).join("")}</div>` : ""; })()}
           <div class="mv-row">
             ${x.date ? `<label class="pill">${IC.bell}<select data-mvf="lead" aria-label="Remind">${LEADS.map(([v, t]) => `<option value="${v}" ${v === lead ? "selected" : ""}>${v ? t + " before" : t}</option>`).join("")}</select></label>` : ""}
             <button type="button" class="pill" data-mv="notes">${IC.note}<span>${ntxt ? esc(ntxt.split("\n")[0].slice(0, 22)) : "Note"}</span></button>
             ${urls.map(u => `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${IC.link}<span>${esc(host(u))}</span></a>`).join("")}
             ${(() => { const k = notes().filter(n => n.course.toLowerCase() === x.title.toLowerCase()).length; return x.area === "uni" || k ? `<button type="button" class="pill" data-mv="log">${IC.log}<span>${k ? k + (k === 1 ? " entry" : " entries") : "Log"}</span></button>` : ""; })()}
-            <button type="button" class="pill" data-mv="area">${x.area === "uni" ? "Uni" : "Life"}</button></div>`}
+            </div>`}
         ${MV.notes && !foc ? `<textarea class="mv-note" data-mvf="note" rows="3" placeholder="Notes, links" aria-label="Notes">${esc(note)}</textarea>` : ""}
       </div>
       <div class="mv-list">
         ${st.map(z => `<div class="vrow ${z.done ? "ok" : ""} ${SC.hits[z.id] ? "new" : ""}"><button type="button" class="ck" data-mv="tick" data-id="${z.id}" aria-label="${z.done ? "Undo" : "Tick off"}"></button>
-          <input type="text" class="vt" data-step="${z.id}" value="${esc(z.sub || "Step")}" enterkeyhint="done" aria-label="Step">${z.tip === "from notes" && !z.done ? `<span class="fromlog">log</span>` : ""}
+          <textarea class="vt" rows="1" data-step="${z.id}" enterkeyhint="done" aria-label="Step">${esc(z.sub || "Step")}</textarea>${z.tip === "from notes" && !z.done ? `<span class="fromlog">log</span>` : ""}
           <label class="vd ${z.date && !z.done && z.date < TODAY ? "late" : ""}">${z.date ? fmt(z.date).replace(/^\w+ /, "") : IC.cal}<input type="date" class="ghost" data-stepdate="${z.id}" value="${esc(z.date)}" aria-label="Step date"></label>
           <button type="button" class="vx" data-mv="sdel" data-id="${z.id}" aria-label="Remove">×</button></div>`).join("")}
         <form class="v-add"><span class="box" aria-hidden="true"></span><input type="text" enterkeyhint="done" placeholder="Add a step" aria-label="Add a step"></form>
@@ -1579,12 +1639,13 @@
               <path d="M20 3c5 3.5 7 9 6.6 16.5L25 29H15l-1.6-9.5C13 12 15 6.5 20 3z" fill="#fff" stroke="#12352A" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 3c2.6 1.8 4.2 4 5.2 6.6H14.8C15.8 7 17.4 4.8 20 3z" fill="#D8392B" stroke="#12352A" stroke-width="1.6" stroke-linejoin="round"/>
               <circle cx="20" cy="15.5" r="2.6" fill="#2B3FD6" stroke="#12352A" stroke-width="1.4"/><path d="M14.6 20l-4.6 7 5.2-1M25.4 20l4.6 7-5.2-1" fill="#12352A" stroke="#12352A" stroke-width="1.4" stroke-linejoin="round"/></svg>Done</button>`}</div>
       </div>`;
+    const refit = () => mvIn.querySelectorAll("textarea.mv-t, textarea.vt").forEach(fit); refit(); requestAnimationFrame(refit); setTimeout(refit, 350);
     mvIn.scrollTop = sc; layoutScene(); placeCraters(st);
     const ta = mvIn.querySelector(".mv-note"); if (ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
     if (keep) { const i = mvIn.querySelector(".v-add input"); if (i) i.focus({ preventScroll:true }); }
   }
   addEventListener("resize", () => { if (MV) { layoutScene(); placeCraters(stepsOf(byId(MV.id), true)); } });
-  function renameFamily(x, f, v) { stepsOf(x, true).concat(all().filter(z => z.done && z.kind === "task" && z.sub && z.title === x.title && z.area === x.area)).forEach(z => { z[f] = v; }); x[f] = v; }
+  function renameFamily(x, f, v) { stepsOf(x, true).forEach(z => { z[f] = v; z.parent = x.id; }); x[f] = v; }
   mvIn.addEventListener("click", e => { if (!MV || !e.target.classList.contains("mv-sp")) return; const c = SC.craters.find(c => Math.hypot(c.x - e.clientX, c.y - e.clientY) < Math.max(c.r + 4, 18)); if (c) tickStep(c.z.id); });
   function tickStep(id) { const z = byId(id), x = MV && byId(MV.id); if (!z || !x) return; z.done = !z.done; z.doneAt = z.done ? TODAY : "";
     if (F) { F.ticked = F.ticked || []; if (z.done && !F.ticked.includes(z.id)) F.ticked.push(z.id); persistLive(); }
@@ -1594,6 +1655,7 @@
     const a = el.dataset.mv;
     if (a === "close") return closeMoon();
     if (a === "tick") return tickStep(el.dataset.id);
+    if (a === "sib") { flushStep(); const id = el.dataset.id, y = byId(id); if (!y) return; MV.id = id; MV.sure = false; MV.notes = false; SC.hits = {}; SC.from = { x:SC.cx, y:SC.cy, r:SC.R * .6 }; SC.grow = performance.now(); renderMoon(); mvIn.scrollTop = 0; return; }
     if (a === "sdel") { const z = byId(el.dataset.id); if (z) { state.__items = all().filter(q => q !== z); save(); renderMoon(); toast("Removed", [["Undo", () => { all().push(z); save(); if (MV) renderMoon(); }]]); } return; }
     if (a === "log") { const t = x.title, k = notes().some(n => n.course.toLowerCase() === t.toLowerCase()); closeMoon(() => { if (k) openLog(t); else { openLog(t); newNote(t); } }); return; }
     if (a === "notes") { MV.notes = !MV.notes; renderMoon(); const t = mvIn.querySelector(".mv-note"); if (t) t.focus(); return; }
@@ -1625,13 +1687,14 @@
       save(); renderMoon(); }
   });
   mvIn.addEventListener("input", e => { const t = e.target, x = MV && byId(MV.id); if (!x) return;
+    if (t.matches("textarea.mv-t, textarea.vt")) fit(t);
     if (t.dataset.mvf === "note") { x.note = t.value; t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; clearTimeout(t._s); t._s = setTimeout(() => save(), 600); } });
   mvIn.addEventListener("focusout", e => { const t = e.target, x = MV && byId(MV.id); if (!x) return;
     if (t.dataset.mvf === "note") { save(); setTimeout(() => { if (MV && !mvIn.contains(document.activeElement)) { MV.notes = false; renderMoon(); } }, 150); } });
   mvIn.addEventListener("keydown", e => { if (e.key === "Enter" && (e.target.dataset.mvf === "title" || e.target.dataset.step)) { e.preventDefault(); e.target.blur(); } });
   function addStep(v) { const x = MV && byId(MV.id); v = (v || "").trim(); if (!x || !v) return null;
     const p = parseText(v), sub = p.title.charAt(0).toUpperCase() + p.title.slice(1);
-    const z = mk({ title:x.title, sub, area:x.area, kind:"task", date:p.date || "", time:p.time || "", lead:0 }); all().push(z); save();
+    const z = mk({ title:x.title, sub, area:x.area, kind:"task", date:p.date || "", time:p.time || "", lead:0, parent:x.id }); all().push(z); save();
     if (!reduce) SC.hits[z.id] = performance.now(); return z; }
   function flushStep() { const i = mvIn.querySelector(".v-add input"); if (i && i.value.trim()) { addStep(i.value); i.value = ""; return true; } return false; }
   mvIn.addEventListener("submit", e => { e.preventDefault(); const i = e.target.querySelector("input"); if (!addStep(i.value)) return;
@@ -1644,7 +1707,9 @@
   const LG = { on:false, filter:"", note:null }, lgEl = document.getElementById("lg"), lgIn = document.getElementById("lg-in");
   const notes = () => state.__notes || (state.__notes = []);
   const SUBCOL = ["#7FD1AE", "#E9B949", "#9AA8FF", "#FF9A86", "#7CC7F0", "#D6A2FF", "#C9E36B"];
-  function subCol(t) { const k = String(t).toLowerCase(), i = subjects().findIndex(c => c.t.toLowerCase() === k); return SUBCOL[(i < 0 ? Math.floor(hash(k) * 7) : i) % SUBCOL.length]; }
+  const COLC = new Map();
+  function subCol(t) { const k0 = String(t).toLowerCase(); if (COLC.has(k0)) return COLC.get(k0); const c = subCol0(t); COLC.set(k0, c); return c; }
+  function subCol0(t) { const k = String(t).toLowerCase(), i = subjects().findIndex(c => c.t.toLowerCase() === k); return SUBCOL[(i < 0 ? Math.floor(hash(k) * 7) : i) % SUBCOL.length]; }
   const sol = d => { const x = parseD(d), y0 = new Date(x.getFullYear(), 0, 0); return Math.round((x - y0) / 864e5); };
   function subjects() {
     const seen = new Map();
@@ -1657,8 +1722,8 @@
     n.sent = n.sent || {};
     (n.body || "").split("\n").forEach(line => { const m = line.match(TODO_RE); if (!m) return; const key = m[1].trim().toLowerCase(); if (!key || n.sent[key]) return;
       const p = parseText(m[1].trim()), sub = p.title.charAt(0).toUpperCase() + p.title.slice(1);
-      const parent = all().find(x => !x.done && isMain(x) && x.title.toLowerCase() === n.course.toLowerCase());
-      const z = mk({ title:parent ? parent.title : n.course, sub, area:parent ? parent.area : (n.area || "uni"), kind:"task", date:p.date || "", time:p.time || "", lead:0, tip:"from notes" });
+      const parent = all().filter(x => !x.done && isMain(x) && x.title.toLowerCase() === n.course.toLowerCase()).sort((a, b) => (a.date || "9").localeCompare(b.date || "9"))[0];
+      const z = mk({ title:parent ? parent.title : n.course, sub, area:parent ? parent.area : (n.area || "uni"), kind:"task", date:p.date || "", time:p.time || "", lead:0, tip:"from notes", parent:parent ? parent.id : "" });
       all().push(z); n.sent[key] = z.id; });
   }
   function openLog(filter = "") { LG.on = true; LG.filter = filter; LG.note = null; renderLog(); lgEl.classList.add("on"); lgIn.scrollTop = 0; }
@@ -1735,7 +1800,7 @@
     const xs = all().filter(x => inTab(x) && !x.done), main = xs.filter(x => x.kind !== "task");
     const late = xs.filter(x => x.date && x.date < TODAY).sort((a, b) => a.date.localeCompare(b.date));
     const up = xs.filter(x => x.date && x.date >= TODAY).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
-    const nod = main.filter(x => !x.date && !isLoose(x));
+    const nod = main.filter(x => !x.date);
     const r = x => { const n = days(x.date), d = parseD(x.date);
       return `<button type="button" class="drow ${x.kind === "task" ? "st" : ""}" data-act="open" data-id="${x.id}"><span class="dd ${n < 0 ? "late" : n <= 7 ? "on" : ""}"><b>${d.getDate()}</b>${WK[d.getDay()]}</span>
         <span class="n">${esc(x.title)}<small>${esc(x.sub || KINDS[x.kind].label)}${x.time ? ", " + x.time : ""}</small></span><span class="in">${n === 0 ? "Today" : n < 0 ? short(n) : n + "d"}</span></button>`; };
@@ -1803,7 +1868,6 @@
   function menuSheet() {
     return `<div class="sh-top"><h2>Menu</h2>${closeBtn}</div>
       <div class="block">
-        ${all().some(isLoose) ? `<button type="button" class="mitem" data-act="sort">Loose<small>${all().filter(isLoose).length}</small></button>` : ""}
         <button type="button" class="mitem" data-act="week">Week</button>
         <button type="button" class="mitem" data-act="progress">Progress</button>
         <button type="button" class="mitem" data-act="remind">Reminders</button>
@@ -1932,6 +1996,11 @@
     try { if (on && "wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); }
       if (!on && wake) { await wake.release(); wake = null; } } catch (e) { wake = null; }
   }
+  function newDayCheck() { const d = new Date(); d.setHours(0, 0, 0, 0); if (iso(d) === TODAY) return;
+    const a = document.activeElement, typing = a && /INPUT|TEXTAREA/.test(a.tagName) && a.value.trim();
+    if (!focusOn && !typing && !LG.note) { save(true); location.reload(); } }
+  setInterval(newDayCheck, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") newDayCheck(); });
   document.addEventListener("visibilitychange", () => {
     if (!F || F.phase !== "run") return;
     if (document.visibilityState === "hidden") { if (F.runStart) { F.awayAt = Date.now(); persistLive(); } return; }
@@ -2037,9 +2106,9 @@
   });
   fx("f-body").addEventListener("submit", e => { e.preventDefault(); if (!F) return;
     const inp = fx("f-in"), v = inp.value.trim(), m = fMain(); if (!v || !m) return;
-    all().push(mk({ title:m.title, sub:v.charAt(0).toUpperCase() + v.slice(1), area:m.area, kind:"task", lead:0 })); save(); persistLive(); renderFocus(); fx("f-in").focus(); });
+    all().push(mk({ title:m.title, sub:v.charAt(0).toUpperCase() + v.slice(1), area:m.area, kind:"task", lead:0, parent:m.id })); save(); persistLive(); renderFocus(); fx("f-in").focus(); });
   fx("f-x").addEventListener("click", () => { if (!F || F.phase === "sum") closeFocus(); else finish(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (LG.on) { if (LG.note) { saveNote(); LG.note = null; renderLog(); } else closeLog(); } else if (MV) closeMoon(); else if (focusOn) fx("f-x").click(); else if (cur) closeSheet(); else if (!introEl.classList.contains("off")) closeIntro(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (LG.on) { if (LG.note) { saveNote(); LG.note = null; renderLog(); } else closeLog(); } else if (MV) closeMoon(); else if (cur) closeSheet(); else if (!introEl.classList.contains("off")) closeIntro(); } });
   function resumeFocus() {
     const L = state.__live; if (!L || !byId(L.item) || !L.phase) { delete state.__live; return; }
     F = L; focusOn = true; const m = fMain(); if (m) openMoon(m.id);
@@ -2071,8 +2140,8 @@
         const due = open.filter(x => x.date >= d && x.date <= end).sort((a, b) => a.date.localeCompare(b.date));
         const loose = all().filter(isLoose).length, n = starts.length + due.length + late.length;
         if (!n && !loose) continue;
-        out.push({ date:d, title:n ? `Your week: ${n} thing${n === 1 ? "" : "s"} to handle` : `Sort ${loose} loose`,
-          lines:[...late.map(x => `Overdue: ${name(x)}`), ...starts.map(x => `Start ${name(x)} on ${WK[parseD(actBy(x)).getDay()]}`), ...due.map(x => `${name(x)}, ${WK[parseD(x.date).getDay()]} ${parseD(x.date).getDate()} ${MON[parseD(x.date).getMonth()]}${x.time ? " at " + x.time : ""}`), ...(n && loose ? [`Sort ${loose} loose`] : [])] });
+        out.push({ date:d, title:n ? `Your week: ${n} thing${n === 1 ? "" : "s"} to handle` : `${loose} thing${loose === 1 ? "" : "s"} without a date`,
+          lines:[...late.map(x => `Overdue: ${name(x)}`), ...starts.map(x => `Start ${name(x)} on ${WK[parseD(actBy(x)).getDay()]}`), ...due.map(x => `${name(x)}, ${WK[parseD(x.date).getDay()]} ${parseD(x.date).getDate()} ${MON[parseD(x.date).getMonth()]}${x.time ? " at " + x.time : ""}`), ...(n && loose ? [`${loose} without a date`] : [])] });
         continue;
       }
       const starts = open.filter(x => x.lead && actBy(x) === d), due = open.filter(x => x.date === d);
@@ -2104,7 +2173,11 @@
         `DTSTART;VALUE=DATE:${ymd(r.date)}`, `DTEND;VALUE=DATE:${ymd(shift(r.date, 1))}`, "TRANSP:TRANSPARENT",
         "BEGIN:VALARM", "TRIGGER:PT8H", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(r.title)}`, "END:VALARM", "END:VEVENT");
     });
-    out.push("END:VCALENDAR"); return out.join("\r\n");
+    out.push("END:VCALENDAR");
+    const fold = l => { const bytes = new TextEncoder().encode(l); if (bytes.length <= 75) return l; let out2 = "", cur = "", n = 0;   // RFC 5545: lines over 75 bytes continue on the next line
+      for (const ch of l) { const k = new TextEncoder().encode(ch).length; if (n + k > (out2 ? 74 : 75)) { out2 += (out2 ? "\r\n " : "") + cur; cur = ""; n = 0; } cur += ch; n += k; }
+      return out2 + "\r\n " + cur; };
+    return out.map(fold).join("\r\n");
   }
 
 
@@ -2249,7 +2322,7 @@
       const status = syncState.ok === false ? `Not syncing: ${esc(syncState.msg)}` : t ? `Synced ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}` : "";
       return `<div class="sh-top"><h2>Sync</h2>${closeBtn}</div>
         <div class="block"><input type="text" id="s-link" class="linkbox" readonly value="${esc(personalLink())}" aria-label="Personal link"></div>
-        <div class="row3"><button type="button" class="bigbtn dark" data-act="copy-link">Copy link</button><button type="button" class="bigbtn" data-act="sync-now">Sync now</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div><p class="say" style="text-align:center;font-size:12px;opacity:.5;margin-top:14px">Version 26</p>
+        <div class="row3"><button type="button" class="bigbtn dark" data-act="copy-link">Copy link</button><button type="button" class="bigbtn" data-act="sync-now">Sync now</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div><p class="say" style="text-align:center;font-size:12px;opacity:.5;margin-top:14px">Version 33</p>
         <p class="tipline">${status}</p>
         <button type="button" class="linkbtn" data-act="forget">Forget this device</button>`;
     }
@@ -2260,7 +2333,7 @@
       <div class="block" style="margin-top:32px"><input type="text" name="gh-owner" placeholder="GitHub username" autocapitalize="off" autocomplete="off" aria-label="GitHub username">
         <input type="text" name="gh-repo" value="orb-data" autocapitalize="off" autocomplete="off" aria-label="Private repository" style="margin-top:8px">
         <input type="password" name="gh-token" placeholder="Token" autocomplete="off" aria-label="Token" style="display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:16px;min-height:48px">
-        <button type="button" class="bigbtn" style="width:100%;margin-top:10px" data-act="sync-connect">Connect</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div><p class="say" style="text-align:center;font-size:12px;opacity:.5;margin-top:14px">Version 26</p>`;
+        <button type="button" class="bigbtn" style="width:100%;margin-top:10px" data-act="sync-connect">Connect</button></div><div class="row3" style="margin-top:22px"><button type="button" class="linkbtn" data-act="export">Backup</button><button type="button" class="linkbtn" data-act="import">Restore</button></div><p class="say" style="text-align:center;font-size:12px;opacity:.5;margin-top:14px">Version 33</p>`;
   }
   addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(false); });
   addEventListener("online", () => syncNow(false));

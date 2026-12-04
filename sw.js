@@ -1,5 +1,5 @@
 /* Orb service worker: works offline, opens Orb from a notification, and (Android) sends the daily reminder */
-const VERSION = "orb-v26";
+const VERSION = "orb-v33";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "favicon.png", "archivo.woff2"];
 const DATA = "orbit-data";
 
@@ -14,7 +14,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (req.mode === "navigate") {   // newest version when online, saved copy when offline
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put("index.html", cp)); return r; })
+    e.respondWith(fetch(req.url, { cache:"no-cache", credentials:"same-origin" }).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put("index.html", cp)); return r; })
       .catch(() => caches.match("index.html")));
     return;
   }
